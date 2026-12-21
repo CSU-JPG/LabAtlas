@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "task_id": "molybdenum_blue_mo154",
+  "seed": 42,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "dissolve_and_return_stirring_rod",
+        "description": "After the crystals dissolve and native contact confirms the rod was held, seat the released rod in the holder for at least 0.30 simulated seconds. The rod axis at the top of the sleeve is within 4 mm of its centre, its tip sits 5–17 mm above the holder origin, its centre speed is at most 10 mm/s, and its settled pose is within 22 mm and 13° of its initial pose."
+      },
+      {
+        "id": "pour_zinc_granules_and_return_cup",
+        "description": "At least 61 of 64 granules reach the tube and none remain in the cup. At most 3 may spill. The released cup returns within 14 mm and 6°."
+      },
+      {
+        "id": "pour_molybdate_solution_and_return_beaker",
+        "description": "Before acid is dispensed, at least 14.3 mL of dissolved solution reach the tube. No more than 0.5 mL remain in the beaker and the released beaker is returned within 14 mm and 6° of its initial pose. The solution transfer must conserve liquid within 0.00001 mL and spill none of the solution."
+      },
+      {
+        "id": "dropwise_hcl_addition_and_return_pipette",
+        "description": "Take up at least 0.45 mL of acid. Exactly five drops must reach the prepared reaction mixture. While held over the liquid, the tip must stay more than 0.5 mm above its surface. Return and release the dropper within 10 mm and 6° of its initial pose."
+      },
+      {
+        "id": "retract_arms_and_observe_mo154_reaction",
+        "description": "Allow the active reaction to develop for at least 15 uninterrupted simulated seconds while both hands are at least 220 mm from the tube opening and no labware is held."
+      }
+    ]
+  }
+}

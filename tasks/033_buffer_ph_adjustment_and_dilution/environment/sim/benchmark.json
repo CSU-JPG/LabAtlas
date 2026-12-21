@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "task_id": "buffer_ph_adjustment",
+  "seed": 42,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "relative_error_tolerance": 0.1,
+    "criteria": [
+      {
+        "id": "pick_dispenser",
+        "description": "Both fingers contact the dispenser while its body is lifted more than 25 mm above the stand position for 0.25 simulated seconds."
+      },
+      {
+        "id": "adjust_ph",
+        "description": "Exactly one physical plunger cycle delivers 0.05 mL into the buffer within 10% relative error. After the plunger returns, the electrode stays immersed and pH remains in 6.95–7.05 inclusive for 2 simulated seconds while the stirrer runs."
+      },
+      {
+        "id": "return_dispenser",
+        "description": "Dispenser is within 3 mm of its stand position, within 5° of upright, moving slower than 10 mm/s and without finger contact for 0.25 simulated seconds."
+      },
+      {
+        "id": "stop_stirring",
+        "description": "The physical stop is actuated and the stirrer is off for 0.25 simulated seconds."
+      },
+      {
+        "id": "park_electrode",
+        "description": "The electrode tip clears the beaker, then the electrode is released within 3 mm of the holder position, within 5° of upright and slower than 10 mm/s, out of the liquid for 0.25 simulated seconds."
+      },
+      {
+        "id": "transfer_buffer",
+        "description": "No more than 0.10 mL remains in the beaker and at least 59.95 mL of the buffer has reached the flask. Wash water is excluded from this transfer volume. Require 0.25 simulated seconds."
+      },
+      {
+        "id": "fill_to_mark",
+        "description": "Water crosses into the frozen funnel's actual mouth (clear radius 23.88 mm). When the wash bottle is no longer squeezed, flask inventory is 90–110 mL inclusive for 0.25 simulated seconds."
+      },
+      {
+        "id": "seat_stopper",
+        "description": "Funnel is out and the flask holds 90–110 mL. With physical pressing contact, the stopper is aligned within 1 mm radially and seated at 18 mm depth within 1 mm, with its axis dot product with the flask axis above 0.995, continuously for 0.25 simulated seconds."
+      },
+      {
+        "id": "invert_and_return",
+        "description": "Invert the flask to at least 165° for 0.25 simulated seconds and return it upright with the seal engaged throughout. Finish within 5° of upright, with one complete sealed inversion and 90–110 mL remaining stable for 0.25 simulated seconds."
+      }
+    ]
+  }
+}

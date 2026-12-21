@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "task_id": "communicating_vessels",
+  "seed": 50,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 72000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "relative_error_tolerance": 0.1,
+    "criteria": [
+      {
+        "id": "position_receiver",
+        "description": "The receiver is physically lifted by hand more than 35 mm during the transfer. Its center is within 16 mm of the outlet axis, the rim is more than 2 mm below the nozzle, its base is within 6 mm of the working plane, its upright-axis cosine exceeds 0.98 and it has been released for 18 ticks."
+      },
+      {
+        "id": "fill_vessels",
+        "description": "The 40 mL dose reaches the apparatus within 10% relative error, the stopcock's ports do not overlap, the receiver is aligned and spill is at most 0.75 mL."
+      },
+      {
+        "id": "return_pour_beaker",
+        "description": "The cup footprint is inside the tray with 1 mm clearance, the base is within 4 mm of its starting height, upright-axis cosine exceeds 0.98, and no hand contact occurred in the previous 18 ticks. The beaker remains within these bounds and moves less than 10 mm/s for 0.25 s."
+      },
+      {
+        "id": "observe_upper",
+        "description": "Spread is at most 1 mm, level speed at most 0.35 mm/s, the receiver remains aligned and the stopcock's ports stay sealed for 2 s with hands clear before draining."
+      },
+      {
+        "id": "open_stopcock",
+        "description": "The valve reaches at least 60°, with recent hand contact within 15 ticks and the receiver aligned below the drain."
+      },
+      {
+        "id": "close_stopcock",
+        "description": "The valve's ports stop overlapping after draining, with hand contact within 15 ticks. The aligned receiver contains over 15 mL and the liquid level is within 6 mm of the 60 mm graduation, which is 175 mm above the apparatus base."
+      },
+      {
+        "id": "observe_lower",
+        "description": "For 2 simulated seconds, the closed valve, hands and receiver satisfy the upper observation conditions. All four levels are below the earlier set. Volume-balance error is diagnostic."
+      }
+    ]
+  }
+}

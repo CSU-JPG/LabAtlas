@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "task_id": "uvvis_standard_curve",
+  "seed": 42,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "close_standard_lid",
+        "description": "Lid angle is within 2\u00b0 of closed and S2 remains seated for 0.30 simulated seconds. A seated cuvette is released, within 0.65 mm radially and 0.80 mm in height, within 3\u00b0 of upright and optical alignment, and moving slower than 5 mm/s."
+      },
+      {
+        "id": "measure_standard",
+        "description": "The standard has a fresh completed 2 s reading with the lid closed and the cuvette seated. The measurement button must return to at most 0.20 mm depressed before opening the lid."
+      },
+      {
+        "id": "open_standard_lid",
+        "description": "After the lid has physically closed over seated S2, it opens to at least 85\u00b0 for 0.30 simulated seconds."
+      },
+      {
+        "id": "return_standard",
+        "description": "S2 was physically seated in the chamber and has returned to slot 2. It remains released within the rack position, tilt and speed limits for the last 0.30 s. The square rack accepts yaw within 3\u00b0 of any of its four seating orientations."
+      },
+      {
+        "id": "insert_unknown",
+        "description": "U meets the seating tolerances of step 1 in the sample chamber for 0.30 simulated seconds with the lid open."
+      },
+      {
+        "id": "close_unknown_lid",
+        "description": "Step 1 conditions with U seated, sustained for 0.30 simulated seconds."
+      },
+      {
+        "id": "measure_unknown",
+        "description": "Same closed-lid, physical seating, fresh reading and button-release checks for U."
+      },
+      {
+        "id": "open_unknown_lid",
+        "description": "After the lid has physically closed over seated U, it opens to at least 85\u00b0 for 0.30 simulated seconds."
+      },
+      {
+        "id": "return_unknown",
+        "description": "U was physically seated in the chamber and has returned to slot 6. It remains released within rack position, tilt and speed limits and the lid stays open for the last 0.30 s."
+      }
+    ]
+  }
+}

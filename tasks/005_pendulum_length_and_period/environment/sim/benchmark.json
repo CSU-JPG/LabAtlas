@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "task_id": "pendulum_length_period",
+  "seed": 42,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 288000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "hold_short_at_rest",
+        "description": "Continuous contact by both fingers of the same hand on the bob lasts at least 50 ms, allowing up to 12.5 ms of contact-report memory. The held-rest pose is within 270–330 mm and 27–33°, with center-of-mass speed below 15 mm/s and orbital speed below 0.05 rad/s."
+      },
+      {
+        "id": "release_short_and_withdraw",
+        "description": "Release from the measured held-rest pose, at 270–330 mm length, 27–33° inclination and 27–33° equivalent amplitude. The center-of-mass speed and orbital speed stay below 15 mm/s and 0.05 rad/s at release. Both hands clear the swing by at least 20 mm before timing."
+      },
+      {
+        "id": "measure_short_period",
+        "description": "Eleven same-direction crossings produce ten periods. There is no contact during measurement. Length, length drift, side excursion relative to the nominal horizontal amplitude, mean-period error, period variation, energy variation and equivalent amplitude satisfy the 10% relative tolerance."
+      },
+      {
+        "id": "recapture_and_brake",
+        "description": "Both fingers of the same hand contact the bob continuously for at least 50 ms using the same contact memory. At 270–330 mm, the bob is brought to rest with center-of-mass and attachment-point speeds below 15 mm/s and orbital speed below 0.05 rad/s."
+      },
+      {
+        "id": "turn_reel_while_supporting",
+        "description": "Confirm actual line payout from finger contact at the reel and measured length of 450–550 mm. The bob remains supported in at least 90% of the adjustment samples, with no hold gap over 50 ms. Reel body and joint readings agree within the angle corresponding to 0.1 mm of payout."
+      },
+      {
+        "id": "release_reel_and_stabilize",
+        "description": "The wheel is clear of hand contact for 200 ms and the pendulum is still 450–550 mm long. During that interval, the pendulum length span is at most 50 mm and the wheel angle span corresponds to at most 20 mm of payout."
+      },
+      {
+        "id": "hold_long_at_rest",
+        "description": "Use the same bilateral contact and held-rest conditions as at the starting length, now with measured length of 450–550 mm."
+      },
+      {
+        "id": "release_long_and_withdraw",
+        "description": "Use the same angle, amplitude, rest and clearance requirements at 450–550 mm. The actual long release angle must differ from the actual short release angle by at most 3°."
+      },
+      {
+        "id": "measure_long_period",
+        "description": "Apply the same ten-period method, absence of contact and 10% relative tolerances as for the first measurement, at a nominal length of 500 mm."
+      }
+    ],
+    "relative_error_tolerance": 0.1
+  }
+}

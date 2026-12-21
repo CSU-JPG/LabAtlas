@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "task_id": "culture_plate_incubation_retrieval",
+  "seed": 43,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "cabinet_pickup",
+        "description": "The same sealed assembly leaves the cabinet support, with bilateral gripping, a tilt of at most 5\u00b0, and a lift exceeding 4 mm while within 130 mm horizontally. The required dock is cabinet. Dock checks use a horizontal error of at most 45 mm, a heading error of at most 6\u00b0, base speed of at most 15 mm/s, and yaw rate of at most 0.035 rad/s."
+      },
+      {
+        "id": "door_dock",
+        "description": "At the door dock the robot is within 45 mm and 6\u00b0 of the nominal heading, moves no faster than 15 mm/s and 0.035 rad/s, and the assembly is clear while the door is shut."
+      },
+      {
+        "id": "first_open",
+        "description": "The gripped door travels at least 5\u00b0, then rests at 90\u00b0 \u00b11.5\u00b0, at no more than 2\u00b0/s, for one simulated second after release. The required dock is door."
+      },
+      {
+        "id": "shelf_release",
+        "description": "The shelf supports the sealed assembly, positioned within 12 mm horizontally and 3 mm vertically with tilt at most 3\u00b0. Linear speed is at most 8 mm/s and carrier rotation at most 0.06 rad/s. The released hold lasts at least one simulated second. The required dock is shelf. The dish faces down and its up-axis error is strictly less than 3\u00b0; the dish and lid remain seated and each moves at most 8 mm/s."
+      },
+      {
+        "id": "first_closed",
+        "description": "After measured gripped motion of at least 5\u00b0, the released door stays within 1.5\u00b0 of closed and at no more than 2\u00b0/s for one simulated second. P01 remains supported in the shelf seat. The required dock is door."
+      },
+      {
+        "id": "ready_at_w",
+        "description": "The simulator timer starts at the first settled closure. At the stationary W dock it advances at the configured accelerated rate, so the full virtual interval needs no more than 30 simulated seconds there. The closed door and supported sealed assembly persist throughout. The required dock is W. At W, time advances at 2880\u00d7; the virtual interval is 86400 s."
+      },
+      {
+        "id": "second_open",
+        "description": "Measured gripped door travel is at least 5\u00b0, followed by one settled, released simulated second within 1.5\u00b0 of 90\u00b0 and no more than 2\u00b0/s. P01 is supported by the shelf. The required dock is door."
+      },
+      {
+        "id": "retrieved_p01",
+        "description": "A bilateral grasp begins within 25 mm horizontally and vertically of the shelf coordinates. The assembly leaves the chamber by at least 1 mm with the door open and the carrier clear. The required dock is shelf at pickup."
+      },
+      {
+        "id": "second_closed",
+        "description": "Measured gripped closing travel is at least 5\u00b0. The released door stays within 1.5\u00b0 of closed and moves at no more than 2\u00b0/s for one simulated second. The required dock is door."
+      },
+      {
+        "id": "observation_release",
+        "description": "The outline supports the original sealed assembly. Position is within 3 mm horizontally and vertically, tilt within 3\u00b0, yaw within 2\u00b0, linear speed at most 8 mm/s and carrier angular speed at most 0.06 rad/s. The released position holds one simulated second. The required dock is observation. The dish faces up and its up-axis error is strictly less than 3\u00b0; the dish and lid remain seated and each moves at most 8 mm/s."
+      }
+    ]
+  }
+}

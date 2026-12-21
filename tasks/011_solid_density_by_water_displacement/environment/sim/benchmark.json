@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "task_id": "solid_density",
+  "seed": 42,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "absolute_error_tolerance": {
+      "plus_minus": 0.25,
+      "unit": "g"
+    },
+    "criteria": [
+      {
+        "id": "tare_scale",
+        "description": "Contact the tare button with the robot and reach its displacement threshold. A new tare event must leave both the display and tare offset within 0.01 g of zero."
+      },
+      {
+        "id": "weigh_sample",
+        "description": "The released sample contacts the pan, within 8 mm of its center and 2 mm of its top, with speed at most 15 mm/s and no immersed volume. The ring is off the pan and outside its radius. Keep the sample and balance untouched for 2 s; the stable reading must be 100.00 ± 0.25 g."
+      },
+      {
+        "id": "fill_cylinder",
+        "description": "The cylinder contains 30.0 ± 0.5 mL and receives at least 29.5 mL from the supply beaker, which retains at most 0.5 mL and spills at most 0.5 mL."
+      },
+      {
+        "id": "return_supply",
+        "description": "The empty beaker rests within 8 mm and 5° of its starting pose, at most 15 mm/s, without hand contact and with both palms at least 40 mm clear."
+      },
+      {
+        "id": "read_initial",
+        "description": "Maintain a valid reading for 2 s with 30.0 ± 0.5 mL in the upright cylinder, no immersed sample and water surface speed at most 1 mm/s. Round the reading to 0.1 mL."
+      },
+      {
+        "id": "immerse_sample",
+        "description": "The ring is held and the solid is fully inside the upright bore without wall contact. Its top is at least 1 mm below the surface and its bottom is at least 5 mm from the floor. The gripper stays above water."
+      },
+      {
+        "id": "read_displaced",
+        "description": "Maintain the immersion for 2 simulated seconds with level speed at most 1 mm/s. The displaced reading must exceed the earlier stable, unimmersed reading with 30.0 ± 0.5 mL. The actual water may change by at most 0.20 mL."
+      },
+      {
+        "id": "return_sample",
+        "description": "After the robot has lifted the sample, it touches the tray floor with height error under 2 mm, its full footprint stays inside the tray, speed is at most 15 mm/s, and both sample and ring are released for 0.25 s."
+      },
+      {
+        "id": "drain_cylinder",
+        "description": "At most 0.5 mL remains in the cylinder, the waste beaker contains at least 29.0 mL and has received at least 29.0 mL from the cylinder, and the cylinder spills at most 0.5 mL."
+      },
+      {
+        "id": "return_cylinder",
+        "description": "Previously moved cylinder is within 8 mm and 5° of its home pose, travels at most 15 mm/s, and remains released with the hands clear for 0.25 s."
+      }
+    ]
+  }
+}

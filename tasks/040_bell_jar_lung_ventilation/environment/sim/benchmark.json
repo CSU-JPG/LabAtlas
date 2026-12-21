@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "task_id": "bell_jar_lung_ventilation",
+  "seed": 78,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "engage_loop",
+        "description": "For at least 0.038 s, the right hand physically engages the loop above 0.1 N, diaphragm travel is within 3 mm of rest and both jacks support the jar. The jar must stay within 6 mm of its original position and below 0.08 rad tilt."
+      },
+      {
+        "id": "draw_diaphragm",
+        "description": "For at least 0.025 s, maintain loop contact above 0.1 N, support from both jacks and 37 mm of downward travel within the configured 3.7 mm absolute deviation."
+      },
+      {
+        "id": "observe_inflation",
+        "description": "Maintain the supported pulled condition and at least 97% of the steady-state expansion expected at the measured diaphragm travel for two simulated seconds."
+      },
+      {
+        "id": "return_diaphragm",
+        "description": "Diaphragm travel is within 1 mm of rest for at least 0.030 s. Both jacks bear load, or the jar stays within the solver settling margin of the last pose at which both jacks bore load."
+      },
+      {
+        "id": "observe_deflation",
+        "description": "Maintain the supported returned condition with normalized expansion below 0.10 for two simulated seconds."
+      },
+      {
+        "id": "withdraw",
+        "description": "For 0.25 s the jar stays seated, the diaphragm remains within 1 mm of rest, loop force is below 0.1 N and the index tip is more than 92 mm from the jar origin. Previous seating remains valid only while the pose stays fixed. At trial end the jar must still be seated, the diaphragm at rest and the hand clear. If any condition is lost, qualify again for 0.25 s."
+      }
+    ],
+    "absolute_error_tolerance": {
+      "plus_minus": 3.7,
+      "unit": "mm"
+    }
+  }
+}

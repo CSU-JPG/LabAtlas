@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "task_id": "stereo_microscope_anther_stigma",
+  "seed": 0,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 72000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "place_anther",
+        "description": "Both fingers contact anther rim within four 120 Hz samples above 0.16 mN\u00b7s. Pan rises at least 6 mm above glass, then sits with measured normal support of at least 0.025 N and height error at most 1.5 mm, tilt cosine above 0.995 and centering error at most 12 mm for 5 ticks."
+      },
+      {
+        "id": "focus_anther",
+        "description": "The anther is supported and stationary, centered within 2.7 mm, with focus error at most 0.75 mm and a stable rack for five physics samples."
+      },
+      {
+        "id": "observe_anther",
+        "description": "For 1.3 s remain supported, centered within 2.7 mm and focused within 0.75 mm, horizontal hand clearance over 62 mm, no hand contact above 0.06 mN\u00b7s, pan speeds below 1.5 mm/s and 0.035 rad/s, and head vertical speed below 1 mm/s. Illumination and magnification stay fixed."
+      },
+      {
+        "id": "swap_specimens",
+        "description": "After the anther pan has actually been on the glass stage, return it upright to bench support at least 0.025 N within 8 mm of its starting position. The stigma pan is lifted by measured two-finger contact and placed with the same initial-stage support and 12 mm centering criteria. Both positions hold for 5 ticks. The anther need not have been successfully focused or observed."
+      },
+      {
+        "id": "focus_stigma",
+        "description": "The stigma meets the same support, centering, focus and stability conditions."
+      },
+      {
+        "id": "observe_stigma",
+        "description": "For the stigma itself, meet the same 1.3 s of continuous support, centering, focus, stability, hand clearance and preset illumination and magnification as for the anther."
+      }
+    ]
+  }
+}

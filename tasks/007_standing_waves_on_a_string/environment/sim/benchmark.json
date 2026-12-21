@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "task_id": "standing_waves_string",
+  "seed": 0,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "relative_error_tolerance": 0.1,
+    "criteria": [
+      {
+        "id": "dial_m1",
+        "description": "Output off, frequency knob within 3.5° of −35° continuously for 0.4 simulated seconds."
+      },
+      {
+        "id": "enable_m1",
+        "description": "The measured button crosses the model's 2.2 mm press threshold, switches the output on, then returns to ≤0.6 mm while the knob remains in the first band."
+      },
+      {
+        "id": "observe_m1",
+        "description": "First frequency band and output on, ≥10 mm peak envelope amplitude, exactly two visible antinodes, node-to-peak ratio <0.25, stable envelope and native hand-to-string clearance ≥300 mm for 1.8 simulated seconds. Drive amplitude is within 10% of 4 V peak."
+      },
+      {
+        "id": "disable_m1",
+        "description": "The actual first-band drive switches off on a measured button press and stays off through release ≤0.6 mm."
+      },
+      {
+        "id": "dial_m2",
+        "description": "Output off, frequency knob within 3.5° of +35° continuously for 0.4 simulated seconds."
+      },
+      {
+        "id": "enable_m2",
+        "description": "Step 2 conditions at the second frequency band."
+      },
+      {
+        "id": "observe_m2",
+        "description": "Step 3 wave and 4 V drive thresholds in the second frequency band with exactly four visible antinodes."
+      },
+      {
+        "id": "disable_m2",
+        "description": "Step 4 switch-off and release conditions following an actual second-band drive."
+      },
+      {
+        "id": "ringdown",
+        "description": "After the second-band drive switches off, no visible antinodes, peak envelope amplitude <4 mm and hand-to-string clearance ≥300 mm."
+      }
+    ]
+  }
+}

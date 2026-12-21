@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "task_id": "lever_balance",
+  "seed": 42,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "lift_50g",
+        "description": "The mass rises at least 20 mm relative to its initial position, with measured gripper contact within the last 0.05 s."
+      },
+      {
+        "id": "hang_50g_on_left",
+        "description": "Verify the hook passes through the eye and the mass remains at least 20 mm above its initial position. Hanger contact must support it without robot or other contact for at least 0.10 s."
+      },
+      {
+        "id": "observe_single_load_tilt",
+        "description": "For 2 continuous seconds the left hook stays through or intersects the eye and its mass remains raised at least 20 mm without other support. The right mass stays off its hanger and below the lift threshold. No hand touches the apparatus within the 0.05 s contact memory. Record the observed angle without imposing a minimum tilt."
+      },
+      {
+        "id": "restore_horizontal",
+        "description": "The left mass remains hooked and the right mass stays below the 20 mm lift threshold, off its hanger. A hand supports the beam, its angle is within 4.5° of horizontal and its angular speed is at most 0.5°/s."
+      },
+      {
+        "id": "lift_100g",
+        "description": "The mass rises at least 20 mm relative to its initial position with measured gripper contact within 0.05 s."
+      },
+      {
+        "id": "hang_100g_on_right",
+        "description": "Both hooks pass through their eyes and both masses remain at least 20 mm above their initial positions, supported by the hangers and free of other contact for at least 0.10 s."
+      },
+      {
+        "id": "observe_free_balance",
+        "description": "For 3 continuous seconds both hooks remain through their eyes, both masses remain raised at least 20 mm and no hand or non-hanger body touches either load or holds the apparatus within the 0.05 s contact memory. Report the beam angle, angular speed and moments as observations."
+      }
+    ],
+    "relative_error_tolerance": 0.1
+  }
+}

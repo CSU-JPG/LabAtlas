@@ -1,0 +1,31 @@
+version = "1.0"
+artifacts = [{ source = "/tmp/labatlas-trial/export", service = "sim", destination = "trusted_sim" }]
+
+[task]
+name = "labatlas/hydraulic_piston_displacement"
+description = "Hydraulic piston displacement"
+keywords = ["physics", "isaac-sim", "robotics", "standard"]
+
+[metadata]
+difficulty = "hard"
+category = "robotics"
+tags = ["labatlas", "trusted-verifier", "laboratory-experiment"]
+
+[agent]
+network_mode = "allowlist"
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 2400.0
+cpus = 8
+memory_mb = 4096
+storage_mb = 10240
+
+[verifier]
+timeout_sec = 150.0
+environment_mode = "separate"
+
+[[verifier.collect]]
+service = "sim"
+command = "/bin/bash /opt/labatlas/simbench/scripts/final_collect.sh"
+timeout_sec = 210.0

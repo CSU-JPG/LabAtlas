@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "task_id": "wheatstone_bridge_unknown_resistance",
+  "seed": 1729,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "reda",
+        "description": "The correct-color plug makes electrical contact with this socket: depth 10.00\u201316.85 mm inclusive, radial error \u22640.65 mm and axis error \u22644\u00b0. With output off, TCP pad clearance is >25 mm for \u22650.16 s continuously for that same plug. Each physical plug can contact one socket at a time."
+      },
+      {
+        "id": "redb",
+        "description": "The correct-color plug makes electrical contact with this socket: depth 10.00\u201316.85 mm inclusive, radial error \u22640.65 mm and axis error \u22644\u00b0. With output off, TCP pad clearance is >25 mm for \u22650.16 s continuously for that same plug. Each physical plug can contact one socket at a time."
+      },
+      {
+        "id": "blacka",
+        "description": "The correct-color plug makes electrical contact with this socket: depth 10.00\u201316.85 mm inclusive, radial error \u22640.65 mm and axis error \u22644\u00b0. With output off, TCP pad clearance is >25 mm for \u22650.16 s continuously for that same plug. Each physical plug can contact one socket at a time. This socket still has electrical contact at the end of the episode."
+      },
+      {
+        "id": "blackb",
+        "description": "The correct-color plug makes electrical contact with this socket: depth 10.00\u201316.85 mm inclusive, radial error \u22640.65 mm and axis error \u22644\u00b0. With output off, TCP pad clearance is >25 mm for \u22650.16 s continuously for that same plug. Each physical plug can contact one socket at a time. This socket still has electrical contact at the end of the episode."
+      },
+      {
+        "id": "power_on",
+        "description": "Output button presses at least its physical travel threshold (1.4 mm) on a new press. All prewired terminals and four experimental plugs are electrically engaged when output turns on."
+      },
+      {
+        "id": "coarse",
+        "description": "Actual and filtered current both between +9.5 and +56 \u03bcA inclusive for \u22650.32 s with valid power and circuit. Both selectors are within 2.4\u00b0 of their detents and \u00d71 is below 0.8\u00b0 when awarded."
+      },
+      {
+        "id": "fine",
+        "description": "Actual and filtered current both within \u00b13 \u03bcA inclusive for \u22650.32 s with valid power and circuit, both selectors within 2.4\u00b0 of their detents and \u00d71 above 0.8\u00b0 when awarded."
+      },
+      {
+        "id": "record",
+        "description": "A requested right-wrist RGB frame contains all four readable selectors while the live, powered bridge is electrically valid and at stable null for \u22650.32 s. Each index needs contrast \u226523 and a margin \u226513 (8-bit RGB intensity) and at least one other visible scale position. The visual digits must match the physical selectors. The calculated resistance is accepted within \u00b11 \u03a9 inclusive of the reference."
+      },
+      {
+        "id": "power_off",
+        "description": "A new Output press at \u22651.4 mm turns previously enabled output off."
+      },
+      {
+        "id": "reset_coarse",
+        "description": "The \u00d710 selector previously reached a nonzero detent. At the end, power is off and \u00d710 is within 1.7\u00b0 of zero for \u22650.18 s while \u00d71 is within 2.4\u00b0 of its accepted measurement angle, or its actual setting before cleanup if no wrist reading was accepted."
+      },
+      {
+        "id": "return_p1",
+        "description": "The correct plug previously made electrical contact with this socket. With output off, the plug is out of the socket (depth <0) and remains parked in its own original rack slot through the end: depth strictly between 14.9 and 16.95 mm, radial error <0.75 mm, axis error <4.5\u00b0 and TCP pad >27 mm away for \u22650.18 s continuously. A plug's latest contacted socket determines which return it can satisfy."
+      },
+      {
+        "id": "return_p2",
+        "description": "The correct plug previously made electrical contact with this socket. With output off, the plug is out of the socket (depth <0) and remains parked in its own original rack slot through the end: depth strictly between 14.9 and 16.95 mm, radial error <0.75 mm, axis error <4.5\u00b0 and TCP pad >27 mm away for \u22650.18 s continuously. A plug's latest contacted socket determines which return it can satisfy."
+      }
+    ]
+  }
+}

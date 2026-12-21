@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "task_id": "helmholtz_compass",
+  "seed": 54,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "relative_error_tolerance": 0.1,
+    "criteria": [
+      {
+        "id": "baseline",
+        "description": "Compass horizontal centre error \u22644 mm, height within 3 mm of its nominal centre, dial face up and within 5\u00b0 of horizontal, case speed <5 mm/s, selector within 3\u00b0 of centre, absolute current <0.3 mA, needle within 5\u00b0 of north and turning at <3\u00b0/s, continuously for 1.1 simulated seconds."
+      },
+      {
+        "id": "forward",
+        "description": "Same compass placement and stability as step 1. Selector is within 2.3\u00b0 of +23\u00b0, current is within 3.1 mA of +31 mA, and needle speed <3\u00b0/s. The needle angle is within 10% of the positive field-balance angle computed from the coil geometry and Earth field for 1.1 simulated seconds. The nominal forward angle is +46.29\u00b0, an inclusive approximate interval of +41.66\u00b0 to +50.92\u00b0."
+      },
+      {
+        "id": "center_off",
+        "description": "Step 1 conditions recur for 1.1 simulated seconds after forward current."
+      },
+      {
+        "id": "reverse",
+        "description": "Same conditions as step 2 with selector at \u221223\u00b0, current \u221231 mA and the opposite field-balance angle. The nominal reverse angle is \u221246.29\u00b0, an inclusive approximate interval of \u221250.92\u00b0 to \u221241.66\u00b0."
+      },
+      {
+        "id": "final_off",
+        "description": "Step 1 conditions recur for 1.1 simulated seconds after reverse current."
+      }
+    ]
+  }
+}

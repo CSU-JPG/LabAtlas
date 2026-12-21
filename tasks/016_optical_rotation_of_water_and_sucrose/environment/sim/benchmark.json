@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "task_id": "polarimeter_water_sucrose",
+  "seed": 42,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "open_for_water",
+        "description": "The lifted cover reaches at least 136° after measured hand contact above 0.08 N."
+      },
+      {
+        "id": "lift_water",
+        "description": "The tube rises more than 25 mm with hand contact above 0.08 N. Both optical-axis and roll errors are at most 7°. The cover remains open at least 136°."
+      },
+      {
+        "id": "seat_water",
+        "description": "The tube center is within 3 mm of the chamber seat and both orientation errors are at most 7°, with hand force below 0.04 N. The cover remains open at least 136°."
+      },
+      {
+        "id": "close_with_water",
+        "description": "The seated tube remains within its seat and orientation limits with the lid within 2° of closed for a continuous 0.12 s."
+      },
+      {
+        "id": "press_zero",
+        "description": "A measured hand contact of at least 0.12 N falls within 16, 14 and 12 mm of the Zero location on the three axes and starts zeroing with water seated under the closed lid."
+      },
+      {
+        "id": "read_water_blank",
+        "description": "The closed lid and water seating are maintained through 5 s of zeroing. The blank remains within 0.05° of zero for 0.14 s."
+      },
+      {
+        "id": "reopen_for_exchange",
+        "description": "The lifted cover reaches at least 136° after measured hand contact above 0.08 N."
+      },
+      {
+        "id": "return_water",
+        "description": "Water is within 9 mm of its saddle, both orientation errors are at most 7° and hand force is below 0.04 N. The cover remains open at least 136°."
+      },
+      {
+        "id": "lift_sucrose",
+        "description": "The tube rises more than 25 mm with hand contact above 0.08 N. Both optical-axis and roll errors are at most 7°. The cover remains open at least 136°."
+      },
+      {
+        "id": "seat_sucrose",
+        "description": "The tube center is within 3 mm of the chamber seat and both orientation errors are at most 7°, with hand force below 0.04 N. The cover remains open at least 136°."
+      },
+      {
+        "id": "close_with_sucrose",
+        "description": "The seated tube remains within its seat and orientation limits with the lid within 2° of closed for a continuous 0.12 s. The water tube remains released in its saddle."
+      },
+      {
+        "id": "start_measurement",
+        "description": "After closing the cover, a new hand contact of at least 0.12 N within 16, 14 and 12 mm of Start begins measurement. The instrument measures for at least 0.06 s with sucrose seated, the cover closed and water returned."
+      },
+      {
+        "id": "read_sucrose",
+        "description": "Seat and lid stay valid through 5 s of measuring. With water still in its saddle, a finite instrument reading is displayed with at least 35 mm fingertip clearance from the controls for 0.30 s. Record both readings and their difference."
+      }
+    ]
+  }
+}

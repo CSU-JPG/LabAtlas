@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "task_id": "peristaltic_pump",
+  "seed": 87,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 72000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "position_a",
+        "description": "The upright cylinder's mouth center is within 5 mm of the outlet axis, 11–47 mm below it (exclusive), the upright-axis cosine exceeds 0.996 and its base height differs by less than 4 mm of the support plane. The hand contact force at placement is below 0.06 N."
+      },
+      {
+        "id": "set_low_speed",
+        "description": "The actual dial sets 54–66 rpm inclusive, cylinder A is aligned, and the pump is stopped."
+      },
+      {
+        "id": "start_a",
+        "description": "A new timed run begins with A aligned and a setting of 54–66 rpm. The contact-gated button actuation is measured."
+      },
+      {
+        "id": "read_a",
+        "description": "The run lasts 20 s to within a strict two physics ticks. The intended cylinder stays aligned for the full interval within two ticks. Positive volume must arrive in the intended cylinder. Physical button release, rotor spin, water exit and arrival are recorded, with the line clear of in-flight water, rotor at or below the 0.10 rpm emission threshold, and total spill below 0.025 mL. Both palms are more than 110 mm from the outlet."
+      },
+      {
+        "id": "park_a",
+        "description": "A is less than 8 mm from the readout point with upright-axis cosine above 0.996 and hand load below 0.06 N."
+      },
+      {
+        "id": "position_b",
+        "description": "The upright cylinder's mouth center is within 5 mm of the outlet axis, 11–47 mm below it (exclusive), the upright-axis cosine exceeds 0.996 and its base height differs by less than 4 mm of the support plane. The hand contact force at placement is below 0.06 N. B contains less than 0.025 mL."
+      },
+      {
+        "id": "set_high_speed",
+        "description": "The actual dial sets 108–132 rpm inclusive, cylinder B is aligned, and the pump is stopped."
+      },
+      {
+        "id": "start_b",
+        "description": "A second timed run begins with B aligned and a setting of 108–132 rpm. The contact-gated button actuation is measured."
+      },
+      {
+        "id": "compare_volume",
+        "description": "The run lasts 20 s to within a strict two physics ticks. The intended cylinder stays aligned for the full interval within two ticks. Positive volume must arrive in the intended cylinder. Physical button release, rotor spin, water exit and arrival are recorded, with the line clear of in-flight water, rotor at or below the 0.10 rpm emission threshold, and total spill below 0.025 mL. Both palms are more than 110 mm from the outlet. Record the two actual volumes and their difference."
+      }
+    ]
+  }
+}

@@ -1,0 +1,317 @@
+{
+  "001_bartons_pendulum_and_resonance": {
+    "id": "001",
+    "name": "Barton's pendulum and resonance",
+    "task_id": "barton_pendulum",
+    "discipline": "Mechanics and waves",
+    "test_points": 8
+  },
+  "002_hookes_law": {
+    "id": "002",
+    "name": "Hooke's law",
+    "task_id": "hookes_law",
+    "discipline": "Mechanics and waves",
+    "test_points": 4
+  },
+  "003_lever_balance": {
+    "id": "003",
+    "name": "Lever balance",
+    "task_id": "lever_balance",
+    "discipline": "Mechanics and waves",
+    "test_points": 7
+  },
+  "004_maxwells_wheel": {
+    "id": "004",
+    "name": "Maxwell's wheel",
+    "task_id": "maxwell_wheel",
+    "discipline": "Mechanics and waves",
+    "test_points": 8
+  },
+  "005_pendulum_length_and_period": {
+    "id": "005",
+    "name": "Pendulum length and period",
+    "task_id": "pendulum_length_period",
+    "discipline": "Mechanics and waves",
+    "test_points": 9
+  },
+  "006_cart_travel_distance_from_a_ramp": {
+    "id": "006",
+    "name": "Cart travel distance from a ramp",
+    "task_id": "ramp_car_distance",
+    "discipline": "Mechanics and waves",
+    "test_points": 8
+  },
+  "007_standing_waves_on_a_string": {
+    "id": "007",
+    "name": "Standing waves on a string",
+    "task_id": "standing_waves_string",
+    "discipline": "Mechanics and waves",
+    "test_points": 9
+  },
+  "008_liquid_levels_in_communicating_vessels": {
+    "id": "008",
+    "name": "Liquid levels in communicating vessels",
+    "task_id": "communicating_vessels",
+    "discipline": "Fluid mechanics",
+    "test_points": 7
+  },
+  "009_floating_body_stability": {
+    "id": "009",
+    "name": "Floating-body stability",
+    "task_id": "floating_body_stability",
+    "discipline": "Fluid mechanics",
+    "test_points": 7
+  },
+  "010_pump_speed_and_delivered_volume": {
+    "id": "010",
+    "name": "Pump speed and delivered volume",
+    "task_id": "peristaltic_pump",
+    "discipline": "Fluid mechanics",
+    "test_points": 9
+  },
+  "011_solid_density_by_water_displacement": {
+    "id": "011",
+    "name": "Solid density by water displacement",
+    "task_id": "solid_density",
+    "discipline": "Fluid mechanics",
+    "test_points": 10
+  },
+  "012_hydraulic_piston_displacement": {
+    "id": "012",
+    "name": "Hydraulic piston displacement",
+    "task_id": "hydraulic_piston_displacement",
+    "discipline": "Fluid mechanics",
+    "test_points": 6
+  },
+  "013_rotational_viscometry_of_glycerol_samples": {
+    "id": "013",
+    "name": "Rotational viscometry of glycerol samples",
+    "task_id": "rotational_viscometer_glycerol",
+    "discipline": "Fluid mechanics",
+    "test_points": 7
+  },
+  "014_illuminance_versus_distance": {
+    "id": "014",
+    "name": "Illuminance versus distance",
+    "task_id": "illuminance_distance",
+    "discipline": "Optics and photometry",
+    "test_points": 6
+  },
+  "015_convex_lens_imaging_on_an_optical_bench": {
+    "id": "015",
+    "name": "Convex-lens imaging on an optical bench",
+    "task_id": "long_optical_bench",
+    "discipline": "Optics and photometry",
+    "test_points": 6
+  },
+  "016_optical_rotation_of_water_and_sucrose": {
+    "id": "016",
+    "name": "Optical rotation of water and sucrose",
+    "task_id": "polarimeter_water_sucrose",
+    "discipline": "Optics and photometry",
+    "test_points": 13
+  },
+  "017_filter_transmission_with_a_projection_spectroscope": {
+    "id": "017",
+    "name": "Filter transmission with a projection spectroscope",
+    "task_id": "projection_spectroscope_filter_transmission",
+    "discipline": "Optics and photometry",
+    "test_points": 6
+  },
+  "018_helmholtz_coils_and_compass_deflection": {
+    "id": "018",
+    "name": "Helmholtz coils and compass deflection",
+    "task_id": "helmholtz_compass",
+    "discipline": "Electricity and magnetism",
+    "test_points": 5
+  },
+  "019_zinc_copper_galvanic_cell": {
+    "id": "019",
+    "name": "Zinc–copper galvanic cell",
+    "task_id": "zinc_copper_cell",
+    "discipline": "Electricity and magnetism",
+    "test_points": 6
+  },
+  "020_solar_panel_output_versus_incidence_angle": {
+    "id": "020",
+    "name": "Solar panel output versus incidence angle",
+    "task_id": "solar_incidence",
+    "discipline": "Electricity and magnetism",
+    "test_points": 6
+  },
+  "021_unknown_resistance_with_a_wheatstone_bridge": {
+    "id": "021",
+    "name": "Unknown resistance with a Wheatstone bridge",
+    "task_id": "wheatstone_bridge_unknown_resistance",
+    "discipline": "Electricity and magnetism",
+    "test_points": 12
+  },
+  "022_salt_dissolution_with_and_without_stirring": {
+    "id": "022",
+    "name": "Salt dissolution with and without stirring",
+    "task_id": "salt_dissolution",
+    "discipline": "Thermophysics and physical chemistry",
+    "test_points": 5
+  },
+  "023_temperature_and_sugar_dissolution": {
+    "id": "023",
+    "name": "Temperature and sugar dissolution",
+    "task_id": "sugar_water_bath",
+    "discipline": "Thermophysics and physical chemistry",
+    "test_points": 7
+  },
+  "024_gas_volume_measurement_with_a_syringe": {
+    "id": "024",
+    "name": "Gas volume measurement with a syringe",
+    "task_id": "gas_syringe_volume",
+    "discipline": "Thermophysics and physical chemistry",
+    "test_points": 6
+  },
+  "025_boyles_law_at_constant_temperature": {
+    "id": "025",
+    "name": "Boyle's law at constant temperature",
+    "task_id": "boyle_isothermal",
+    "discipline": "Thermophysics and physical chemistry",
+    "test_points": 4
+  },
+  "026_ammonia_fountain": {
+    "id": "026",
+    "name": "Ammonia fountain",
+    "task_id": "ammonia_fountain",
+    "discipline": "Thermophysics and physical chemistry",
+    "test_points": 8
+  },
+  "027_acid_base_titration": {
+    "id": "027",
+    "name": "Acid–base titration",
+    "task_id": "acid_base_titration",
+    "discipline": "Analytical chemistry and separation",
+    "test_points": 6
+  },
+  "028_centrifugal_separation_and_recovery": {
+    "id": "028",
+    "name": "Centrifugal separation and recovery",
+    "task_id": "centrifugal_separation",
+    "discipline": "Analytical chemistry and separation",
+    "test_points": 17
+  },
+  "029_sodium_and_potassium_flame_colors": {
+    "id": "029",
+    "name": "Sodium and potassium flame colors",
+    "task_id": "flame_test",
+    "discipline": "Analytical chemistry and separation",
+    "test_points": 6
+  },
+  "030_iron_ion_color_test": {
+    "id": "030",
+    "name": "Iron ion color test",
+    "task_id": "iron_ion_test",
+    "discipline": "Analytical chemistry and separation",
+    "test_points": 6
+  },
+  "031_jar_test_and_floc_settling": {
+    "id": "031",
+    "name": "Jar test and floc settling",
+    "task_id": "jar_test_floc_settling",
+    "discipline": "Analytical chemistry and separation",
+    "test_points": 13
+  },
+  "032_uv_vis_standard_point_and_unknown_sample": {
+    "id": "032",
+    "name": "UV–Vis standard point and unknown sample",
+    "task_id": "uvvis_standard_curve",
+    "discipline": "Analytical chemistry and separation",
+    "test_points": 9
+  },
+  "033_buffer_ph_adjustment_and_dilution": {
+    "id": "033",
+    "name": "Buffer pH adjustment and dilution",
+    "task_id": "buffer_ph_adjustment",
+    "discipline": "Preparative and reaction chemistry",
+    "test_points": 9
+  },
+  "034_copper_ion_hydration_and_dissolution": {
+    "id": "034",
+    "name": "Copper ion hydration and dissolution",
+    "task_id": "copper_aqua_complex",
+    "discipline": "Preparative and reaction chemistry",
+    "test_points": 5
+  },
+  "035_volumetric_preparation_of_saline": {
+    "id": "035",
+    "name": "Volumetric preparation of saline",
+    "task_id": "volumetric_saline_100ml",
+    "discipline": "Preparative and reaction chemistry",
+    "test_points": 16
+  },
+  "036_metered_silicic_acid_preparation": {
+    "id": "036",
+    "name": "Metered silicic acid preparation",
+    "task_id": "silicic_acid_metered",
+    "discipline": "Preparative and reaction chemistry",
+    "test_points": 8
+  },
+  "037_sodium_chloride_solution_by_mass_fraction": {
+    "id": "037",
+    "name": "Sodium chloride solution by mass fraction",
+    "task_id": "sodium_chloride_solution",
+    "discipline": "Preparative and reaction chemistry",
+    "test_points": 10
+  },
+  "038_molybdenum_blue_self_assembly": {
+    "id": "038",
+    "name": "Molybdenum blue self-assembly",
+    "task_id": "molybdenum_blue_mo154",
+    "discipline": "Preparative and reaction chemistry",
+    "test_points": 5
+  },
+  "039_two_color_luminol_chemiluminescence": {
+    "id": "039",
+    "name": "Two-color luminol chemiluminescence",
+    "task_id": "luminol_two_color_chemiluminescence",
+    "discipline": "Preparative and reaction chemistry",
+    "test_points": 7
+  },
+  "040_bell_jar_lung_ventilation": {
+    "id": "040",
+    "name": "Bell-jar lung ventilation",
+    "task_id": "bell_jar_lung_ventilation",
+    "discipline": "Experimental biology",
+    "test_points": 6
+  },
+  "041_culture_plate_placement_and_retrieval": {
+    "id": "041",
+    "name": "Culture plate placement and retrieval",
+    "task_id": "culture_plate_incubation_retrieval",
+    "discipline": "Experimental biology",
+    "test_points": 10
+  },
+  "042_thermal_cycler_loading_and_retrieval": {
+    "id": "042",
+    "name": "Thermal cycler loading and retrieval",
+    "task_id": "pcr_thermal_cycle",
+    "discipline": "Experimental biology",
+    "test_points": 8
+  },
+  "043_iodine_test_for_starch": {
+    "id": "043",
+    "name": "Iodine test for starch",
+    "task_id": "starch_iodine",
+    "discipline": "Experimental biology",
+    "test_points": 10
+  },
+  "044_airflow_and_water_uptake_with_a_bubble_potometer": {
+    "id": "044",
+    "name": "Airflow and water uptake with a bubble potometer",
+    "task_id": "bubble_potometer_wind",
+    "discipline": "Experimental biology",
+    "test_points": 7
+  },
+  "045_anther_and_stigma_under_a_stereo_microscope": {
+    "id": "045",
+    "name": "Anther and stigma under a stereo microscope",
+    "task_id": "stereo_microscope_anther_stigma",
+    "discipline": "Experimental biology",
+    "test_points": 6
+  }
+}

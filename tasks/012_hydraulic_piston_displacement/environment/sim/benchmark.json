@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "task_id": "hydraulic_piston_displacement",
+  "seed": 35,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "load_centered_and_released",
+        "description": "Contact moves the load by more than 19 mm from its starting position. The released load stays within 9 mm of the tray centre for at least 0.20 s, at under 4 mm/s, with at least 0.025 N average support and no more than 1.6 mm seat-height error."
+      },
+      {
+        "id": "both_zero_markers_aligned",
+        "description": "Both markers register at least 0.045 N of hand contact during alignment, and each vertical alignment error is at most 3 mm."
+      },
+      {
+        "id": "hands_clear_and_both_pistons_within_travel",
+        "description": "With the load supported and the paddles released, both pistons are over 3 mm from either travel stop. Fingertips clear the marker plane by at least 70 mm. Over 0.12 s, the span is at most 0.35 mm and drift no faster than 2 mm/s. Read the settled starting positions even if the markers are not aligned."
+      },
+      {
+        "id": "central_press_at_first_line",
+        "description": "Measured contact is at least 0.045 N within 16 mm of centre. The piston reaches the first line, 36 mm below the nominal zero, within 2 mm while the load stays supported."
+      },
+      {
+        "id": "continuous_hold",
+        "description": "Keep the previous contact, line and load conditions for 2 continuous seconds with stable readings. Both markers remain within 3 mm of the actual clear, settled starting positions. Record piston displacement and volume without using the numbers as thresholds."
+      },
+      {
+        "id": "pressure_released_and_load_settled",
+        "description": "After actual piston contact under the supported load, the small piston rises at least 12 mm from its lowest position under pressure. Hands withdraw from the marker plane and the centred load remains released and supported for at least 0.65 s with stable readings."
+      }
+    ]
+  }
+}

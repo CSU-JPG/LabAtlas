@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "task_id": "jar_test_floc_settling",
+  "seed": 71,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 72000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "relative_error_tolerance": 0.1,
+    "criteria": [
+      {
+        "id": "dose_alum",
+        "description": "The jar receives 1.80–2.20 mL, including at least 1.80 mL down its inner wall. Spillage is at most 0.08 mL. The dose cup was lifted more than 30 mm and held for over 0.02 s while raised more than 14 mm. The preloaded control dose is within 0.20 mL of 2 mL."
+      },
+      {
+        "id": "return_dose_cup",
+        "description": "The cup is strictly within 18 mm of its original position with upright-axis cosine above 0.96 and hand load below 0.12 N."
+      },
+      {
+        "id": "seat_test_jar",
+        "description": "Both jar centers are strictly within 4 mm of their stations."
+      },
+      {
+        "id": "lower_paddle",
+        "description": "The raised paddle is physically captured by the working detent. Both shaft offsets and both jar-center errors are below 4 mm."
+      },
+      {
+        "id": "start_mixer",
+        "description": "The physically actuated SET control starts the program within 10% of 120 rpm with both jars centered to within 4 mm."
+      },
+      {
+        "id": "rapid_stir",
+        "description": "Both shafts continuously measure 108–132 rpm inclusive for 4.50–5.50 s inclusive before the speed control ends this stage. The measured fast interval is evaluated when the speed-reduction command is made."
+      },
+      {
+        "id": "slow_stir",
+        "description": "The setting is within 10% of 30 rpm and both measured speeds stay between 27 and 33 rpm inclusive for 9–11 s."
+      },
+      {
+        "id": "stop_mixer",
+        "description": "Both measured speeds are strictly below 0.30 rpm and the timed program has stopped."
+      },
+      {
+        "id": "settle_jars",
+        "description": "The jars remain within 4 mm of their seats and both shafts stay below 0.30 rpm for a continuous 5 s. Both shaft heights stay strictly within 4 mm of working height during this interval."
+      },
+      {
+        "id": "park_first_paddle",
+        "description": "Either paddle is physically latched at least 68 mm above working height with hand load below 0.15 N."
+      },
+      {
+        "id": "park_second_paddle",
+        "description": "Both paddles are physically latched at least 68 mm above working height with each hand load below 0.15 N."
+      },
+      {
+        "id": "set_backlight",
+        "description": "The rear lamp is on while both paddles are latched."
+      },
+      {
+        "id": "observe_flocs",
+        "description": "With both hands clear, the lamp on, shafts below 0.30 rpm, and both jars seated and paddles latched for 0.25 s, modeled deposited thickness and clarity are greater in the treated sample than the control."
+      }
+    ]
+  }
+}

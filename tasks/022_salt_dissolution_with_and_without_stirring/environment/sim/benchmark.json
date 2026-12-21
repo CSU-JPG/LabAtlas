@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "task_id": "salt_dissolution",
+  "seed": 42,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "stirred_dose_and_return",
+        "description": "At least 5.7 g from the matching dose lands in the beaker. Release the cup within 8 mm and 8 degrees of home and at no more than 25 mm/s."
+      },
+      {
+        "id": "rod_immersed",
+        "description": "Bilateral finger contact on the rod. Tip at least 3 mm below the surface and 1 mm above the floor, within 30 mm of center."
+      },
+      {
+        "id": "ten_turns_five_seconds",
+        "description": "After the first salt dose has landed, 10 ± 0.5 turns in 5 ± 0.5 s while continuously held and immersed, at radius 10 ± 4 mm. Net angular travel is at least 98% of absolute travel and moving fraction at least 90%."
+      },
+      {
+        "id": "rod_returned_and_released",
+        "description": "After being moved while held, the rod is released within 8 mm and 8 degrees of home, moving at no more than 25 mm/s. Identical ends can be exchanged."
+      },
+      {
+        "id": "still_dose_and_return",
+        "description": "At least 5.7 g from the matching cup lands after the required stirring motion has completed and the rod tip is clear of both beakers. Received masses differ by at most 0.3 g. No early dose above 0.05 g or immersed rod tip travel above 20 mm. Return and release the second cup as in step 1."
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "task_id": "illuminance_distance",
+  "seed": 0,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "arrived_near_with_meter",
+        "description": "Hold the meter between two fingers of either gripper and stay within 55 mm and 0.085 rad of the near docking pose for 0.35 s. Base speed is at most 15 mm/s and yaw rate at most 0.045 rad/s."
+      },
+      {
+        "id": "placed_near_released",
+        "description": "For 0.25 s, the holder supports the meter within 14 mm horizontally and 5 mm vertically of its seat. Tilt is at most 4.5°, aim error at most 6.5°, speed at most 10 mm/s, and no gripper touches it."
+      },
+      {
+        "id": "near_shielded_and_steady",
+        "description": "For at least 1.8 s the meter stays correctly seated with the curtain at least 96% closed, the beam clear, the meter untouched, and the robot stopped at the near dock. Readings over the last second span at most 6 lx. The reading must exceed the 2 lx background by more than 10 lx."
+      },
+      {
+        "id": "lifted_meter_arrived_far",
+        "description": "The curtain first reopens to at most 6% closure. A gripper holds the meter within 30 mm of the near seat and lifts it by at least 42 mm with no near-holder contact. The robot arrives holding the meter at the far dock and meets the same docking and stopping limits for 0.35 s."
+      },
+      {
+        "id": "placed_far_same_pose_released",
+        "description": "Meet the near placement limits at the far holder for 0.25 s, with sensor-height difference at most 5 mm and orientation difference from the near reading at most 6.5°."
+      },
+      {
+        "id": "far_shielded_and_unoccluded",
+        "description": "Apply the near shielding, hold, and reading-stability limits at the far holder. The difference from the actual near-reading sensor height remains at most 5 mm, and sensor orientation differs by at most 6.5° throughout. The far reading must exceed the 2 lx background by more than 10 lx. Record both measured readings and the net ratio."
+      }
+    ]
+  }
+}

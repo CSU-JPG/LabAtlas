@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "task_id": "sodium_chloride_solution",
+  "seed": 42,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "tare_and_open",
+        "description": "A measured button displacement exceeds 0.09 mm with contact force above 0.035 N. The pan holds more than 0.4 g, and the force-derived load range over 0.125 simulated seconds is less than 0.07 g. The stopper is clear of the mouth, with its lowest point more than 4 mm above the rim or its center more than 60 mm radially away."
+      },
+      {
+        "id": "weigh_salt",
+        "description": "The tared scale stays within \u00b10.05 g of 3.00 g for 3 simulated seconds. The scale measures a force-derived load and a transfer from the spoon supplies the salt."
+      },
+      {
+        "id": "transfer_salt",
+        "description": "The stock receives 3.00 g of salt within \u00b10.05 g. The salt stopper is seated within 1.9 mm radially, 1.8 mm vertically, and 0.055 rad of upright, with support force above 0.35 N."
+      },
+      {
+        "id": "measure_stock_water",
+        "description": "The upright cylinder containing water stays within \u00b10.50 mL of 47 mL for 0.65 simulated seconds. Its speed is at most 10 mm/s and upright dot product at least 0.9998."
+      },
+      {
+        "id": "dissolve_stock",
+        "description": "The stock has 50 g \u00b11.1 g at 6% \u00b10.14 percentage points, less than 0.002 g undissolved salt, and at least 0.52 m of immersed stir travel. 47.00 g \u00b10.50 g of water arrives from the water cylinder."
+      },
+      {
+        "id": "measure_stock_aliquot",
+        "description": "Its upright meniscus stays within \u00b10.50 mL of 24.03846 mL for 0.65 simulated seconds, with the same upright and speed limits as the water cylinder. The cylinder actually contains 6% stock from the stock beaker, within \u00b10.14 percentage points."
+      },
+      {
+        "id": "transfer_stock_aliquot",
+        "description": "25.00 g \u00b10.52 g of stock passes from the stock cylinder into the dilution beaker. The delivered share has 6% salt within \u00b10.14 percentage points."
+      },
+      {
+        "id": "measure_dilution_water",
+        "description": "The upright water meniscus stays within \u00b10.50 mL of 25 mL for 0.65 simulated seconds, with the same upright and speed limits as the first water reading."
+      },
+      {
+        "id": "dilute_stock",
+        "description": "The dilution contains 50 g \u00b11.1 g at 3% \u00b10.14 percentage points, with 25.0 mL \u00b10.5 mL of delivered water and at least 0.31 m of immersed stir travel."
+      },
+      {
+        "id": "bottle_products",
+        "description": "The 6% bottle has 25 g \u00b11.1 g at 6% \u00b10.14 percentage points. The 3% bottle has 50 g \u00b11.1 g at 3% \u00b10.14 points. Both stoppers remain supported above 0.07 N for 1.1 simulated seconds and seated within 1.9 mm radially, 72\u201380 mm vertically from the bottle base, and 0.055 rad of upright. The bottle up-axis dot product exceeds 0.998. The mean support and the bottle and stopper speeds are derived from 24 Hz intervals. Speeds stay below 5 and 7 mm/s respectively. For the whole observation, fingers impart no contact above 0.025 N to either bottle or stopper."
+      }
+    ]
+  }
+}

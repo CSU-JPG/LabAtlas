@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "task_id": "maxwell_wheel",
+  "seed": 85,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 288000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "mark_initial",
+        "description": "A hand produces at least 0.15 N on the upper cursor and its height is strictly within 3 mm of the axle, with pin retraction below 10 mm."
+      },
+      {
+        "id": "mark_unwound",
+        "description": "A hand produces at least 0.15 N on the lower cursor. Both cursor positions are strictly within 3 mm of their target heights and pin retraction is below 10 mm."
+      },
+      {
+        "id": "release_wheel",
+        "description": "Physical release contact reaches at least 0.15 N with scale hand forces below 0.03 N. At release both cursor errors are strictly below 3 mm, scale hand forces below 0.03 N, pin retraction at least 10 mm, axle descent more than 2.5 mm, and wheel-hand force at most 0.10 N."
+      },
+      {
+        "id": "observe_bottom",
+        "description": "The axle switches from negative to nonnegative vertical velocity less than 19 mm above the unwound reference, with spin magnitude above 5 rad/s. From release through the rebound, cursor errors must stay strictly below 3 mm. Wheel-hand and wheel-stand force must stay at most 0.10 N and 0.12 N. After the first 0.25 s, wheel-pin force must also stay at most 0.12 N."
+      },
+      {
+        "id": "observe_rebound",
+        "description": "The flight remains uninterrupted. At least 0.60 s after the first low point, the wheel winds in the opposite direction past half the initial winding and rises more than 120 mm above the unwound reference. Confirm its subsequent descent exceeds 2.5 mm with positive spin for 0.40 s. Keep the attained height as evidence."
+      },
+      {
+        "id": "restore_upper",
+        "description": "After observation a hand produces at least 0.15 N on the upper cursor. The released upper cursor is strictly within 3 mm of its initial height, moving below 5 mm/s, with cursor contact below 0.03 N."
+      },
+      {
+        "id": "restore_lower",
+        "description": "A hand produces at least 0.15 N on the lower cursor after observation. Both cursors are strictly within 3 mm of their initial heights, moving below 5 mm/s and each with contact below 0.03 N."
+      },
+      {
+        "id": "withdraw_hands",
+        "description": "Both cursors stay strictly within 3 mm of their initial heights and below 5 mm/s for 0.12 s. Monitored fingers and palm clearance from the plan-view wheel envelope exceeds 8 mm and control contact is below 0.03 N."
+      }
+    ]
+  }
+}

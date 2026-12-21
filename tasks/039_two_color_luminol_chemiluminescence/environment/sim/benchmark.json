@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "task_id": "luminol_two_color_chemiluminescence",
+  "seed": 44,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 72000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "add_luminol_and_return_vial",
+        "description": "The preparation beaker receives at least 85% of the original luminol charge. The vessel stays at most 25 mm from its initial origin, tilted at most 8 degrees from upright, with robot contact force strictly below 0.025 N for 0.10 continuous simulated seconds. The measured transfer requirement and return conditions must hold together."
+      },
+      {
+        "id": "pour_water_and_return_cylinder",
+        "description": "The preparation beaker receives at least 36 mL of water. Spill from this transfer is at most 1.5 mL. The vessel stays at most 25 mm from its initial origin, tilted at most 8 degrees from upright, with robot contact force strictly below 0.025 N for 0.10 continuous simulated seconds. The measured transfer requirement and return conditions must hold together. No more than 0.10 mL enters before the required luminol charge has been received."
+      },
+      {
+        "id": "magnetic_stir_to_dissolution",
+        "description": "At least 95% of the modeled luminol is dissolved. The stirrer is off after separate physical start and stop presses with a release between them. The required dissolution fraction is first reached after the intended luminol and water amounts are present."
+      },
+      {
+        "id": "pour_formalin_and_return_cylinder",
+        "description": "The preparation beaker receives at least 8.5 mL of formalin. Spill from this transfer is at most 1.5 mL. The vessel stays at most 25 mm from its initial origin, tilted at most 8 degrees from upright, with robot contact force strictly below 0.025 N for 0.10 continuous simulated seconds. The measured transfer requirement and return conditions must hold together. No more than 0.10 mL enters before the correctly charged preparation has dissolved and the stirrer has been stopped."
+      },
+      {
+        "id": "transfer_solution_to_reactor",
+        "description": "The reaction beaker receives at least 44 mL poured from the preparation beaker. At most 2.0 mL remains in the preparation beaker and spill from this transfer is at most 1.5 mL. The preparation beaker is within 25 mm of its starting position on the stirrer, tilted at most 8 degrees from upright, with robot contact force strictly below 0.025 N for 0.10 continuous simulated seconds. No more than 0.10 mL enters the reactor before the dissolved preparation has received its formalin."
+      },
+      {
+        "id": "pour_peroxide_and_return_cylinder",
+        "description": "The reactor receives at least 36 mL of peroxide. Spill from this transfer is at most 1.5 mL. The vessel stays at most 25 mm from its initial origin, tilted at most 8 degrees from upright, with robot contact force strictly below 0.025 N for 0.10 continuous simulated seconds. The measured transfer requirement and return conditions must hold together. No more than 0.10 mL enters the reactor before it has received the prepared solution."
+      },
+      {
+        "id": "observe_two_color_chemiluminescence",
+        "description": "After a red-dominant phase at red intensity at least 0.65 and blue below one quarter of red, the simultaneous color signal (1.4 times the smaller of red and blue) reaches at least 0.50. A later blue-dominant sample reaches blue intensity at least 0.65. Foam height peaks at or above 45 mm. The reaction runs at least 93 simulated seconds, with each palm at least 140 mm from the reactor origin for the final 14 continuous seconds. The reaction must start from the physically prepared and transferred mixture."
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+id: barton_pendulum_ucsb
+model: UCSB 40.42 lecture demonstration, scaled tabletop reconstruction
+origin: rack datum 145 mm above the worktop, meters and Z up; X spans the rack and Y is the swing direction
+sources:
+  - https://www.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/40.42.html
+  - https://www.physics.ucsb.edu/~lecturedemonstrations/digital%20photos/driven%20pendulums.jpg
+  - https://sciencedemonstrations.fas.harvard.edu/presentations/bartons-pendulum
+  - https://www.thorlabs.com/catalogPages/92.pdf
+  - https://consystec.de/wp-content/uploads/2025/02/Katalog-2025-Mittel-Qualitaet.pdf
+frame:
+  worktop_local_z_m: -0.145
+  anchor_half_span_m: 0.53
+  anchor_height_m: 0.751
+  rail_height_m: 0.782
+  horizontal_tension_estimate_n: 7.4
+  segment_mass_kg: 0.0018
+  cord_radius_m: 0.00082
+  driver_rgb_srgb: [0.032, 0.096, 0.31]
+  cone_rgb_srgb: [0.94, 0.88, 0.54]
+pendulums:
+  - {id: Short, x: -0.387, length_m: 0.073, mass_kg: 0.0045}
+  - {id: Cone2, x: -0.264, length_m: 0.163, mass_kg: 0.0045}
+  - {id: Cone3, x: -0.178, length_m: 0.261, mass_kg: 0.0045}
+  - {id: Same, x: -0.060, length_m: 0.337, mass_kg: 0.0045}
+  - {id: Cone5, x: 0.057, length_m: 0.425, mass_kg: 0.0045}
+  - {id: Cone6, x: 0.179, length_m: 0.515, mass_kg: 0.0045}
+  - {id: Cone7, x: 0.290, length_m: 0.620, mass_kg: 0.0045}
+  - {id: Driver, x: 0.421, length_m: 0.337, mass_kg: 0.17}
+driver:
+  half_width_m: 0.023
+  half_depth_m: 0.020
+  height_m: 0.072
+  initial_angle_deg: 11
+  verified_source_mass_kg: 0.5
+estimates: Frame dimensions, cone masses, elastic/damping properties and compact driver mass are reconstruction estimates.
+markers:
+  SameTag:
+    side: left
+    text: SAME
+    detail: 337 mm
+    pigment: [0.035, 0.33, 0.40]
+    yaw_deg: 0
+    seat_y_m: .003
+    parking: [-0.175, -0.211, -0.013]
+    dock: [-0.060, -0.103, -0.013]
+  ShortTag:
+    side: left
+    text: SHORT
+    detail: 73 mm
+    pigment: [0.77, 0.32, 0.065]
+    yaw_deg: 20
+    seat_y_m: -0.002
+    parking: [-0.258, -0.250, -0.013]
+    dock: [-0.387, -0.144, -0.013]
+tag_hardware:
+  construction: recessed anodized slot, rubber seat and the stamped tongue of a rigid label cassette
+  parts:
+    Grip: [[0, .001, 0], [.046, .030, .036]]
+    Label: [[0, -0.0145, .008], [.044, .005, .046]]
+    Tongue: [[0, 0, -0.040], [.022, .0068, .054]]
+    Shoulder: [[0, 0, -0.0475], [.022, .025, .005]]
+  seat_parts:
+    SlotBed: [[0, 0, -0.071], [.024, .032, .006]]
+    FrontRail: [[0, -0.012, -0.0585], [.024, .010, .017]]
+    RearRail: [[0, .012, -0.0585], [.024, .010, .017]]
+    SeatPad: [[0, 0, -0.068], [.024, .014, .002]]
+  dock_end_parts:
+    BackingBed: [[0, .009, -0.073], [.045, .018, .006]]
+    EndStopL: [[-0.0195, .006, -0.063], [.003, .009, .014]]
+    EndStopR: [[0.0195, .006, -0.063], [.003, .009, .014]]
+  fixed_foot_size_m: [.055, .036, .006]
+  riser_width_depth_m: [.034, .029]
+  marker_mass_kg: .029
+  seat_stiffness_n_per_m: 1800
+  seat_damping_ns_per_m: 6.5

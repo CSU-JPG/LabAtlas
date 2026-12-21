@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "task_id": "acid_base_titration",
+  "seed": 42,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "relative_error_tolerance": 0.1,
+    "criteria": [
+      {
+        "id": "position_pipette_over_acid",
+        "description": "The measured pipette outlet is within 14.4 mm horizontally of the acid-bottle opening and strictly above it by at most 180 mm."
+      },
+      {
+        "id": "aspirate_acid_aliquot",
+        "description": "The first stop (at least 7.7 mm plunger depression) is reached above the acid surface after or at alignment. The outlet remains immersed in acid throughout the return stroke until the plunger rests (depression below 0.5 mm). The outlet is then withdrawn above the liquid with the plunger at rest. The volume drawn from the acid bottle and the volume retained at withdrawal must each be 4.50\u20135.50 mL, inclusive (5.00 mL \u00b110%)."
+      },
+      {
+        "id": "position_pipette_over_flask",
+        "description": "The loaded pipette outlet is within 11.7 mm horizontally of the flask opening and strictly above it by at most 180 mm. The downward stream must be captured by the sample flask according to the same receiver geometry used for actual transfer. The pipette still contains 4.50\u20135.50 mL, inclusive."
+      },
+      {
+        "id": "dispense_aliquot_into_flask",
+        "description": "The measured plunger reaches the second stop (at least 11.7 mm depression) and expels residual liquid into the sample flask on that dispense stroke. The sample flask receives 4.50\u20135.50 mL in total, inclusive, and no more than 0.10 mL remains in the pipette."
+      },
+      {
+        "id": "position_flask_under_burette",
+        "description": "The burette outlet is within 11.7 mm horizontally of the sample-flask opening and is strictly more than 0 mm and less than 250 mm above it. At that observation the stopcock is closed (at or below 1\u00b0), the sample contains no base, and the burette has delivered no titrant into the sample flask. Record a valid calibrated initial reading at this placement before adding base."
+      },
+      {
+        "id": "mix_and_reach_endpoint",
+        "description": "After placement, the flask base or mouth must reverse horizontal motion by at least 1 mm and the flask must receive titrant. With indicator present and stopcock angle at or below 1\u00b0, the pale-pink endpoint must hold for five continuous simulated seconds. Excess-base concentration must reach 10^-5.8 mol/L, and excess-base moles must be at most 10% of the acid equivalents in the flask. Reopening the stopcock or losing the endpoint restarts the interval. Burette inventory loss must match flask titrant gain within 0.01 mL. At trial end the endpoint must still hold and the calibrated final reading must exceed the initial reading at placement. Report positive base volume (mL) and acid concentration (mol/L). Allow at most 10% relative error in the submitted volume and concentration from the trusted burette readings, using a 5.00 mL aliquot. Also require the reported concentration to be within 10% of 0.1000 times the reported volume divided by 5.00 mL."
+      }
+    ],
+    "absolute_error_tolerance": {
+      "plus_minus": 0.5,
+      "unit": "mL"
+    }
+  }
+}

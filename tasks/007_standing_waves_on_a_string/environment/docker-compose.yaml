@@ -1,0 +1,61 @@
+services:
+  main:
+    security_opt:
+      - "seccomp=${LABATLAS_HARBOR_ROOT:?set approved Harbor root}/docker/agent/seccomp.json"
+    environment:
+      LABATLAS_API_URL: http://127.0.0.1:8080
+    volumes:
+      - inference-timing:/run/labatlas-inference
+    depends_on:
+      sim:
+        condition: service_healthy
+  sim:
+    image: labatlas-isaac:6.2.0
+    pull_policy: never
+    environment:
+      LABATLAS_GPU: "0"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      LABATLAS_TASK_DIR: /opt/labatlas/tasks/standing_waves_string
+      LABATLAS_TRIAL_ARTIFACT_DIR: /tmp/labatlas-trial/export
+      LABATLAS_RECORD_VIDEO: "${LABATLAS_RECORD_VIDEO:-0}"
+      LABATLAS_INFERENCE_TRACE_ROOT: "${LABATLAS_INFERENCE_TRACE_ROOT:-}"
+      PYTHONPATH: /opt/labatlas
+      PYTHONDONTWRITEBYTECODE: "1"
+      NVIDIA_DRIVER_CAPABILITIES: compute,graphics,utility
+      ACCEPT_EULA: "${LABATLAS_ACCEPT_ISAAC_EULA:?set only after accepting the Isaac Sim terms}"
+    entrypoint: ["/bin/bash", "/opt/labatlas/simbench/scripts/final_serve.sh"]
+    shm_size: "2gb"
+    mem_limit: "32gb"
+    cpus: 16
+    devices: ["${LABATLAS_GPU_DEVICE:?set one allocated NVIDIA CDI identifier such as nvidia.com/gpu=3}"]
+    volumes:
+      - inference-timing:/run/labatlas-inference:ro
+      - type: bind
+        source: "${LABATLAS_HARBOR_ROOT:?set approved Harbor root}/.tools/isaac-shader-cache"
+        target: /opt/labatlas-shader-cache
+        read_only: true
+        bind: {create_host_path: true}
+      - type: bind
+        source: "${LABATLAS_HARBOR_ROOT:?set approved Harbor root}/simbench"
+        target: /opt/labatlas/simbench
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: "${LABATLAS_HARBOR_ROOT:?set approved Harbor root}/tasks/007_standing_waves_on_a_string/environment/sim"
+        target: /opt/labatlas/tasks/standing_waves_string/environment/sim
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: "${LABATLAS_HARBOR_ROOT:?set approved Harbor root}/tasks/007_standing_waves_on_a_string/instruction.md"
+        target: /opt/labatlas/tasks/standing_waves_string/instruction.md
+        read_only: true
+        bind: {create_host_path: false}
+    healthcheck:
+      test: ["CMD-SHELL", "test -s /tmp/labatlas-trial/ready.json"]
+      interval: 5s
+      timeout: 2s
+      retries: 480
+
+volumes:
+  inference-timing:

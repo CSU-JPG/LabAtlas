@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "task_id": "centrifugal_separation",
+  "seed": 42,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "relative_error_tolerance": 0.1,
+    "criteria": [
+      {
+        "id": "tare_balance",
+        "description": "Physically depress the tare button to at least 95% of its native stroke with finger contact. The balance must register tare and display within 0.01 g of zero."
+      },
+      {
+        "id": "resuspend",
+        "description": "The native model records at least eight alternating half-cycles beyond 34\u00b0, while both fingers of one gripper hold the tube body, the cap is sealed and the sample is in its original wash."
+      },
+      {
+        "id": "reweigh",
+        "description": "After resuspension, the sealed tube is supported and untouched for the source 3 s balance window, with spread under 0.05 g. Measured mass differs from the counterweight by at most 0.05 g."
+      },
+      {
+        "id": "seat_sample",
+        "description": "Both sealed tubes must lie within 2 mm and 2\u00b0 of the correct seats. The sample tube contacts the rotor and is released."
+      },
+      {
+        "id": "close_lid",
+        "description": "A physical closure registers with finger contact and lid angle under 0.15\u00b0. Both tubes remain seated."
+      },
+      {
+        "id": "start_cycle",
+        "description": "A contacted START stroke reaches at least 95%. With the closed lid and sealed tubes still seated and balanced within 0.05 g, the cycle starts at 3000 rpm."
+      },
+      {
+        "id": "finish_cycle",
+        "description": "The apparatus completes one full 5 s execution after START and returns to zero rpm with lid angle under 1\u00b0 and tubes seated. Display cadence is 24 Hz."
+      },
+      {
+        "id": "open_lid",
+        "description": "The OPEN button registers a contacted stroke of at least 95%. The lid opens past \u221294\u00b0 after the cycle and is no longer latched."
+      },
+      {
+        "id": "unload_tube",
+        "description": "The sealed sample contacts the rack, is within 2 mm of A3 and is released. Angular and linear speed under 0.1 rad/s and 5 mm/s for 0.25 s."
+      },
+      {
+        "id": "remove_cap",
+        "description": "The physical closure records an open turn of 535\u2013545\u00b0 and axial travel within 0.20 mm of the thread travel. The separated cap is released and supported."
+      },
+      {
+        "id": "aspirate",
+        "description": "A completed native aspiration from the sample transfers 4.50 \u00b1 0.45 mL into the fitted tip. The inlet was submerged by at least 0.5 mm and at least 6 mm above the pellet during transfer."
+      },
+      {
+        "id": "dispense",
+        "description": "A measured sample-to-waste transfer delivers 4.50 \u00b1 0.45 mL. The sample retains 0.50 \u00b1 0.05 mL liquid and at least 90% of initial pellet mass, with less than 0.01 mL spilled."
+      },
+      {
+        "id": "eject_tip",
+        "description": "The ejector was contacted. The press-fit travelled at least its 1.0 mm release distance with sleeve force at least 98% of configured resistance. The tip drops more than 40 mm and stays supported inside the box for at least 0.5 s."
+      },
+      {
+        "id": "return_pipettor",
+        "description": "The unloaded tool is supported, released and stable for 2 s within 1 mm at the grip datum and 2\u00b0 of the starting pose. Speed under 5 mm/s and angular speed under 0.1 rad/s."
+      },
+      {
+        "id": "reseal_sample",
+        "description": "The closure records a reverse turn of 535\u2013545\u00b0 with axial travel within 0.20 mm of the thread travel, and the cap is sealed."
+      },
+      {
+        "id": "recover_sample",
+        "description": "The sealed tube is supported by the rack and released within 2 mm of its recovery seat. Linear and angular speed under 5 mm/s and 0.1 rad/s for 2 s."
+      },
+      {
+        "id": "close_apparatus",
+        "description": "The lid is closed and latched after recovery, at under 0.15\u00b0 at contact. The sealed sample stays supported within 2 mm of recovery slot A2 and the hands release the lid and sample for 2 simulated seconds. Maintain these conditions until the trial ends."
+      }
+    ]
+  }
+}

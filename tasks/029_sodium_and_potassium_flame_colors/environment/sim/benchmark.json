@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "task_id": "flame_test",
+  "seed": 105,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "pick_up",
+        "description": "Both jaws contact the handle with at least 0.12 N each, with a jaw gap of 6.3–10.2 mm and lift of at least 26 mm for 0.14 s."
+      },
+      {
+        "id": "baseline",
+        "description": "The loop stays in the outer flame for at least 0.85 s while its normalized heat reaches 0.74 and the flame is in the baseline state. The residual water and acid films must each be below 0.035 and the sodium load below 0.025. The shared outer-flame region requires at least 75% of ring samples to lie 3–11 mm radially from the wick axis and 16–32 mm up, endpoints included."
+      },
+      {
+        "id": "sodium",
+        "description": "The loop tip is in the sodium liquid for at least 0.28 s, with at least 75% of ring samples at least 1 mm below the surface, at least 2 mm inside the opening and strictly above 1 mm from the base. The shaft clearance strictly exceeds 1.5 mm, and the handle stays at least 1 mm above the liquid. The heated loop shows the sodium-yellow band with normalized emission above 0.12 for 1.25 s. The ring is held in the outer flame with normalized heat at least 0.74."
+      },
+      {
+        "id": "clean",
+        "description": "Apply the same immersion, rim clearance and dry-handle checks to the cleaning solution for 1.25 s. The removed sodium amount exceeds 0.08 and the heated loop meets the baseline flame limits for 1.0 s. Reburn uses the shared held-ring, outer-flame, heat and baseline residue checks from step 2."
+      },
+      {
+        "id": "potassium",
+        "description": "Apply the same immersion checks for 0.28 s in the potassium sample. For at least 1.45 s, the heated loop shows the violet band and normalized potassium emission above 0.11 and sodium load below 0.025. The wrist camera sees the loop through the cobalt glass with at least four unobstructed rays and over 4 mm glass-edge clearance. The held ring also satisfies the shared outer-flame and heat checks."
+      },
+      {
+        "id": "return",
+        "description": "For at least 0.55 s, the rack supports the loop strictly less than 3 mm of its seat with speed under 8 mm/s, each jaw force below 0.025 N, jaw gap greater than 20 mm and the hand more than 100 mm from the loop."
+      }
+    ]
+  }
+}

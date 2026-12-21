@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "task_id": "silicic_acid_metered",
+  "seed": 36,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 72000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "silicate_measured",
+        "description": "With 4.0 mL ± 10% of stock present, the upright silicate cylinder reads 4.0 mL ± 10% after 0.30 s without receipt. Cylinder vertical-axis cosine is at least 0.995."
+      },
+      {
+        "id": "water_measured",
+        "description": "With 8.0 mL ± 10% of water present, the upright water cylinder reads 8.0 mL ± 10% after 0.30 s without receipt, with the same upright threshold."
+      },
+      {
+        "id": "diluted",
+        "description": "Each named cylinder delivers its measured portion within ±10%, the resulting water-to-stock volume ratio is 1.8–2.2, and the mixture reaches at least 95% uniformity."
+      },
+      {
+        "id": "sample_measured",
+        "description": "At least 0.30 s after receipt, the upright sample cylinder reads 4.5 mL ± 10% and its recorded receipt from the mixing cup is also within that range. The sample water-to-silicate volume ratio is 2.0 ± 0.2."
+      },
+      {
+        "id": "sample_transferred",
+        "description": "The tube receives 4.5 mL ± 10% from the sample cylinder and holds that volume of silicate and water with a water-to-silicate ratio of 2.0 ± 0.2."
+      },
+      {
+        "id": "indicator_red",
+        "description": "Exactly two indicator drops are collected by the tube containing diluted silicate, the red fraction is at least 0.92, and tube acid is at most 0.000001 mL."
+      },
+      {
+        "id": "endpoint",
+        "description": "After the sample has turned red, its red fraction falls to at most 0.095. Mixed acid reaches at least 88% of equivalence and delivered acid is at most 112% of equivalence. At least one collected acid drop arrives with tube agitation of at least 0.05 rad/s."
+      },
+      {
+        "id": "gel_set",
+        "description": "The tube is supported and stays under 4 mm/s and 0.045 rad/s with the endpoint intact for 14 s. Gel fraction reaches at least 0.76. Vessels are within 14 mm of their original positions and have vertical-axis cosine at least 0.98. The maximum spilled volume per substance is 0.05 mL."
+      }
+    ],
+    "relative_error_tolerance": 0.1
+  }
+}

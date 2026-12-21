@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "task_id": "floating_body_stability",
+  "seed": 42,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 72000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "relative_error_tolerance": 0.1,
+    "criteria": [
+      {
+        "id": "afloat",
+        "description": "Dry hull must be supported by both hands, using the mean of 12 samples: each exceeds 0.5 N and together they exceed 70% of hull weight. On entering water each must exceed 0.25 N. After entry, the hull must stay afloat for 12 consecutive physics steps (0.10 s) with neither arm contacting the apparatus. Throughout that interval, the vertical water force must agree with assembly weight within 10%."
+      },
+      {
+        "id": "trim_verified",
+        "description": "Observe at least three supported contacts per direction at 0.10 N or more, while trim stays within 2 mm of center and moves by at most 0.5 mm."
+      },
+      {
+        "id": "high_center",
+        "description": "Ballast is seated within 2 mm horizontally and 5.1 mm of the row height. With both hands clear, observe 2 s with pointer spread at most 0.2° and heel rate at most 0.5°/s. Center reading must be within 0.5° of level. Physical seating uses the real groove: horizontal error within 1.5 mm of a groove, depth at least 0.6 mm strictly below the tooth crest, and at least one positive rail contact within the two-second window."
+      },
+      {
+        "id": "high_right",
+        "description": "Repeat the two-second hands-clear reading at the seated 30 mm high-row mark within 3 mm, using the same height and settling tolerances."
+      },
+      {
+        "id": "low_seated",
+        "description": "Observe the ballast seat within 5.1 mm of the low-row height, within 3 mm of the 30 mm mark and within 3 mm of the measured high-row mark."
+      },
+      {
+        "id": "low_right",
+        "description": "Repeat the two-second hands-clear reading at the 30 mm low-row mark within 3 mm, using the same height and settling tolerances. The low-row mark must stay within 3 mm of the measured high-row mark throughout the reading."
+      },
+      {
+        "id": "low_center",
+        "description": "Repeat the centered two-second reading on the low row within 0.5° of level. Record both changes relative to their own centre readings."
+      }
+    ]
+  }
+}

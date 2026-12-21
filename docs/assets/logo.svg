@@ -1,0 +1,42 @@
+<svg fill="none" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+<defs>
+              <linearGradient gradientUnits="userSpaceOnUse" id="armMetal" x1="35" x2="72" y1="12" y2="65">
+                <stop stop-color="#F8FAFC"/><stop offset=".55" stop-color="#93C5FD"/><stop offset="1" stop-color="#1E40AF"/>
+              </linearGradient>
+              <linearGradient gradientUnits="userSpaceOnUse" id="armLight" x1="12" x2="42" y1="31" y2="13">
+                <stop stop-color="#EFF6FF"/><stop offset="1" stop-color="#60A5FA"/>
+              </linearGradient>
+              <linearGradient gradientUnits="userSpaceOnUse" id="flaskFill" x1="27" x2="55" y1="63" y2="88">
+                <stop stop-color="#60A5FA"/><stop offset="1" stop-color="#1E40AF"/>
+              </linearGradient>
+              <linearGradient gradientUnits="userSpaceOnUse" id="orbitFill" x1="8" x2="90" y1="76" y2="44">
+                <stop stop-color="#60A5FA" stop-opacity="0"/><stop offset=".45" stop-color="#1D4ED8"/><stop offset="1" stop-color="#60A5FA" stop-opacity=".7"/>
+              </linearGradient>
+              <linearGradient gradientUnits="userSpaceOnUse" id="stemFill" x1="64" x2="84" y1="54" y2="81">
+                <stop stop-color="#DBEAFE"/><stop offset="1" stop-color="#2563EB"/>
+              </linearGradient>
+            </defs>
+            <path d="M8 70C19 51 37 43 57 45C75 47 87 58 91 68" stroke="url(#orbitFill)" stroke-linecap="round" stroke-width="2.6"/>
+            <path d="M13 77C27 88 53 87 70 80" opacity=".7" stroke="#93C5FD" stroke-dasharray="2 5" stroke-linecap="round" stroke-width="2"/>
+            <circle cx="13" cy="74" fill="#DBEAFE" r="4" stroke="#1D4ED8" stroke-width="1.8"/>
+            <circle cx="89" cy="64" fill="#DBEAFE" r="3.4" stroke="#1E40AF" stroke-width="1.5"/>
+            <path d="M66 69L72 55L80 59L76 72L82 80H60L65 73Z" fill="url(#stemFill)" stroke="#0F172A" stroke-linejoin="round" stroke-width="3.8"/>
+            <path d="M64 80H86" stroke="#0F172A" stroke-linecap="round" stroke-width="5"/>
+            <path d="M63 52L41 27" stroke="#0F172A" stroke-linecap="round" stroke-width="17"/>
+            <path d="M63 52L41 27" stroke="url(#armMetal)" stroke-linecap="round" stroke-width="12"/>
+            <path d="M41 27L22 43" stroke="#0F172A" stroke-linecap="round" stroke-width="15"/>
+            <path d="M41 27L22 43" stroke="url(#armLight)" stroke-linecap="round" stroke-width="10"/>
+            <circle cx="41" cy="27" fill="#F8FAFC" r="9.5" stroke="#0F172A" stroke-width="4"/>
+            <circle cx="41" cy="27" fill="#1D4ED8" r="3.2"/>
+            <circle cx="63" cy="52" fill="#F8FAFC" r="9.5" stroke="#0F172A" stroke-width="4"/>
+            <circle cx="63" cy="52" fill="#1E40AF" r="3.4"/>
+            <circle cx="22" cy="43" fill="#F8FAFC" r="5.6" stroke="#0F172A" stroke-width="3.2"/>
+            <path d="M20 48V53M25 47V53" stroke="#0F172A" stroke-linecap="round" stroke-width="3.2"/>
+            <path d="M20 53L20.8 58M25 53L24.2 58" stroke="#1E40AF" stroke-linecap="round" stroke-width="2.7"/>
+            <path d="M25 60C23.7 62.3 22.6 63.5 22.6 65C22.6 66.9 23.8 68 25 68C26.2 68 27.4 66.9 27.4 65C27.4 63.5 26.3 62.3 25 60Z" fill="#2563EB"/>
+            <path d="M29 62H48" stroke="#0F172A" stroke-linecap="round" stroke-width="4.1"/>
+            <path d="M32 64V69C32 71 27.2 77.4 24.6 82.1C22.5 85.9 25 89 29 89H48C52 89 54.5 85.9 52.4 82.1C49.8 77.4 45 71 45 69V64" fill="#F8FAFC" fill-opacity=".95" stroke="#0F172A" stroke-linejoin="round" stroke-width="3.8"/>
+            <path d="M28 80C33 81.5 42.5 82 49 79L51 83C52 85 50.7 87 48 87H29C26.3 87 25 85 26 83L28 80Z" fill="url(#flaskFill)"/>
+            <circle cx="38" cy="84" fill="#DBEAFE" r="1.5"/>
+            <circle cx="44" cy="83" fill="#DBEAFE" r="1"/>
+</svg>

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "task_id": "volumetric_saline_100ml",
+  "seed": 42,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "add_water",
+        "description": "The beaker holds 39–41 mL inclusive with no further inflow for 0.15 simulated seconds."
+      },
+      {
+        "id": "dissolve_salt",
+        "description": "The beaker holds liquid, undissolved salt is at most 0.0001 g and submerged stirring reaches at least 3.90 turns."
+      },
+      {
+        "id": "rinse_stirring_rod",
+        "description": "The held rod is immersed in the rinse water for at least 0.36 simulated seconds in the physical model. The carried film has transferred to that beaker and its recovered salt is positive."
+      },
+      {
+        "id": "park_stirring_rod",
+        "description": "After the rod has been moved, the rod's bottom tip is within 8 mm horizontally and 5 mm vertically of its seat, 14 mm above the rest base. Its upright-axis cosine is at least 0.95, and it has had no finger contact in the previous 0.15 simulated seconds."
+      },
+      {
+        "id": "transfer_solution",
+        "description": "At least 0.985 g of salt is in the flask. Less than 0.10 mL remains in each of the source beaker and the funnel."
+      },
+      {
+        "id": "first_beaker_rinse",
+        "description": "After main transfer, add 3.80–4.20 mL of rinse water and transfer that rinse. Flask gain is no less than the delivered rinse minus 0.25 mL, with less than 0.10 mL remaining in each of the beaker and funnel. The actual quantity poured from the source into the funnel must meet the same transfer bound. Identify the rinse after the physical main transfer and wait until both vessels remain drained for 0.15 s."
+      },
+      {
+        "id": "second_beaker_rinse",
+        "description": "Begin a new rinse after the first drains. Apply the same 3.80–4.20 mL and actual transfer checks using only new water delivery and flask gain. The actual quantity poured from the source into the funnel must meet the same transfer bound. The first physical rinse may have missed its dose or recovery target."
+      },
+      {
+        "id": "transfer_rod_washings",
+        "description": "After recovery of salt from the rod film, the flask receives the rod washings within 0.15 mL of the rinsing cup inventory. No more than 0.03 mL stays in the rinsing cup and less than 0.10 mL remains in the funnel. The actual quantity poured from the source into the funnel must meet the same transfer bound."
+      },
+      {
+        "id": "rinse_funnel",
+        "description": "After actual solution transfer through the funnel, add at least 2.85 mL of clean water to the funnel. Less than 0.10 mL remains in the funnel and flask volume has increased by at least 2.80 mL."
+      },
+      {
+        "id": "coarse_fill",
+        "description": "While upright, the flask meniscus is 119–121 mm above the base and volume is below 100 mL. The funnel retains less than 0.10 mL and no wash-bottle finger contact was detected in the preceding 0.18 simulated seconds."
+      },
+      {
+        "id": "park_funnel",
+        "description": "Funnel is more than 50 mm horizontally from the flask. Its origin is within 40 mm horizontally and 20 mm vertically of the parking pose, 97.617 mm above and 40 mm forward of the second stand base. Its upright-axis cosine exceeds 0.97 and it has had no finger contact in the preceding 0.15 simulated seconds. The funnel retains less than 0.10 mL."
+      },
+      {
+        "id": "aspirate_water",
+        "description": "While physically holding the dropper, draw at least 0.08 mL of fresh water with at least 0.08 mL in the dropper. Later refills are allowed."
+      },
+      {
+        "id": "read_meniscus",
+        "description": "The flask is upright. At least two drops have landed. Flask volume is 99.90–100.10 mL, inclusive, and the meniscus is less than 0.8 mm from the 125 mm mark. Flask volume stays unchanged for 0.33 simulated seconds."
+      },
+      {
+        "id": "seat_stopper",
+        "description": "For 0.25 simulated seconds, radial offset is below 1.8 mm and the stopper and flask axes have a dot product above 0.995. Depth is within 2.5 mm of 152 mm, or from 149.5 to 155.15 mm with recent direct contact."
+      },
+      {
+        "id": "mix_by_inversion",
+        "description": "The process counts at least six held cycles with the stopper seated and saline in the flask. Each cycle reaches an upright-axis cosine below -0.97 and then above 0.96."
+      },
+      {
+        "id": "release_finished_flask",
+        "description": "Bench support is measured. The flask is less than 30 mm horizontally and 3.8 mm vertically from the finish position, upright-axis cosine exceeds 0.997, linear speed is below 4 mm/s and angular speed below 0.065 rad/s. There is no finger contact for 0.20 simulated seconds. The stopper is seated, volume is 99.90–100.10 mL, and recovered salt is at least 0.999 g."
+      }
+    ]
+  }
+}

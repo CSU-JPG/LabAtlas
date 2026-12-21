@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "task_id": "barton_pendulum",
+  "seed": 88,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 288000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "absolute_error_tolerance": {
+      "plus_minus": 1.1,
+      "unit": "deg"
+    },
+    "criteria": [
+      {
+        "id": "mount_same_marker",
+        "description": "The cyan SAME marker stands on its own in the SAME observation slot for at least 0.13 s. Its tongue fits between the rails in the 14 mm front-to-back gap. Slot contact load is above 0.08 N, hand load is below 0.055 N and marker speed is below 25 mm/s."
+      },
+      {
+        "id": "mount_short_marker",
+        "description": "The orange SHORT marker stands on its own in the SHORT observation slot for at least 0.13 s. Its tongue fits between the rails in the 14 mm front-to-back gap. Slot contact load is above 0.08 N, hand load is below 0.055 N and marker speed is below 25 mm/s."
+      },
+      {
+        "id": "settle_pendulums",
+        "description": "Both markers are in place. For 2.5 consecutive seconds, all weights stay below 3 mm/s horizontal speed, less than 0.006 rad from vertical and less than 4 mm vertical travel. Robot contact load with the driver and with the rest of the rack is each below 0.10 N."
+      },
+      {
+        "id": "grasp_driver",
+        "description": "Two distinct hand contacts hold the blue driving weight with at least 0.10 N each for 0.05 consecutive seconds."
+      },
+      {
+        "id": "draw_driver",
+        "description": "While held with at least 0.10 N at each of two hand contacts, the blue weight reaches the red 11\u00b0 starting mark on its 337 mm swing arc, allowing the stated angular deviation in either direction. Its speed is at most 75 mm/s."
+      },
+      {
+        "id": "release_driver",
+        "description": "When contact with the blue weight falls below 0.10 N, its horizontal travel is still in the starting range and its speed is at most 75 mm/s. Robot contact loads with the blue weight and with the rest of the rack each stay below 0.10 N for 0.06 consecutive seconds."
+      },
+      {
+        "id": "clear_swing",
+        "description": "Before the shared observation window, both hands move their fingertip pads at least 10 mm from the blue driving weight. Robot contact load with the driver and with the rest of the rack stays below 0.10 N each."
+      },
+      {
+        "id": "compare_amplitudes",
+        "description": "Observe both marked cones in one uninterrupted window from 3.0 to 13.5 simulated seconds after release. The hands stay clear, and both markers are still seated at the end of the window. Record each cone's lateral and angular half peak-to-peak amplitudes. Each physical lateral amplitude must exceed 1 mm. The submitted positive SAME and SHORT measurements must agree with the same window within inclusive absolute tolerances of 4.5 mm and 1.3 mm respectively for lateral amplitude, and 0.6 deg and 1.3 deg respectively for angular amplitude. Both reported comparisons must agree with the submitted values and physical ordering."
+      }
+    ]
+  }
+}

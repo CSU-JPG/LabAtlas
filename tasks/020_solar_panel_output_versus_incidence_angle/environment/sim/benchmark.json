@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "task_id": "solar_incidence",
+  "seed": 94,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "lamp_on",
+        "description": "A physical button stroke of at least 1.7 mm with at least 0.025 N contact turns on the light. The released button is below 0.55 mm and the beam is clear for 0.12 s."
+      },
+      {
+        "id": "normal_locked",
+        "description": "Measure handle or latch contact above 0.12 N with the pin open at least 8.5 mm for 0.065 s. While the pin is clear, observe rotation toward 0\u00b0 from the actual prior latched position. Required travel is the distance between detents minus the greater of 5\u00b0 or 14%, with a 5\u00b0 minimum. The panel settles within 1.65\u00b0 of 0\u00b0, pin at most 1.3 mm and the grip released for 0.12 s."
+      },
+      {
+        "id": "normal_observed",
+        "description": "For 2 s, retain normal-angle latch and lamp state. Clear the front of the panel by at least 100 mm, keep the beam clear, fingertip speed at most 18 mm/s and panel speed at most 0.8\u00b0/s. Record voltage and power."
+      },
+      {
+        "id": "oblique_locked",
+        "description": "Measure handle or latch contact above 0.12 N with the pin open at least 8.5 mm for 0.065 s. While the pin is clear, observe rotation toward 60\u00b0 from the actual prior latched position. Required travel is the distance between detents minus the greater of 5\u00b0 or 14%, with a 5\u00b0 minimum. The panel settles within 1.65\u00b0 of 60\u00b0, pin at most 1.3 mm and the grip released for 0.12 s."
+      },
+      {
+        "id": "oblique_observed",
+        "description": "Maintain the same 2 s clear, quiet observation at 60\u00b0 with lamp on. Record voltage and power."
+      },
+      {
+        "id": "lamp_off",
+        "description": "A separate contacted switch stroke turns off the lamp. Release the button and preserve a quiet latched 60\u00b0 with the hand and beam clear for 0.12 s."
+      }
+    ]
+  }
+}

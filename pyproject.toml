@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "labatlas"
+version = "0.1.0"
+description = "Physics-grounded benchmark for evaluating embodied AI on autonomous scientific experimentation."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+dependencies = [
+    "numpy==2.3.1",
+    "scipy==1.17.0",
+    "PyYAML==6.0.3",
+    "Pillow==12.3.0",
+]
+
+[project.urls]
+Homepage = "https://csu-jpg.github.io/LabAtlas.github.io"
+Leaderboard = "https://csu-jpg.github.io/LabAtlas.github.io/#/leaderboard"
+Repository = "https://github.com/CSU-JPG/LabAtlas"
+Dataset = "https://huggingface.co/datasets/CSU-JPG/LabAtlas"
+
+[project.optional-dependencies]
+harbor = ["harbor==0.23.0"]
+
+[project.scripts]
+labatlas = "simbench.harbor.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["simbench*"]
+
+[tool.setuptools.package-data]
+"simbench.config" = ["atlas_tasks.json"]
+"simbench.scripts" = ["*.sh"]
+
+[tool.unittest]
+start-directory = "tests"
+pattern = "test_*.py"

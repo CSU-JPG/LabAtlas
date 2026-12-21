@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "task_id": "long_optical_bench",
+  "seed": 0,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "relative_error_tolerance": 0.1,
+    "criteria": [
+      {
+        "id": "light_source",
+        "description": "At least one LED group is illuminated continuously for 0.18 simulated seconds."
+      },
+      {
+        "id": "set_first_distance",
+        "description": "Source illuminated, object distance 135–165 mm inclusive and lens and screen horizontal speeds each <2 mm/s in magnitude, continuously for 0.18 simulated seconds."
+      },
+      {
+        "id": "focus_first_image",
+        "description": "Step 2 conditions, positive image distance, screen within 4 mm of the predicted focal plane and projected blur diameter <1.2 mm, for 0.18 simulated seconds. The prediction is f×u/(u−f), with f=100 mm and u the measured object distance."
+      },
+      {
+        "id": "set_second_distance",
+        "description": "Step 2 conditions at 180–220 mm inclusive, sustained for 0.18 simulated seconds."
+      },
+      {
+        "id": "focus_second_image",
+        "description": "Step 3 focus and speed conditions at the second distance for 0.18 simulated seconds."
+      },
+      {
+        "id": "observe_final_image",
+        "description": "Step 5 conditions for 2 simulated seconds with palm, index distal link and thumb distal link centres each ≥100 mm from the finite rail centreline."
+      }
+    ]
+  }
+}

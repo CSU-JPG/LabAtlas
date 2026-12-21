@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "task_id": "rotational_viscometer_glycerol",
+  "seed": 15,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "immerse_a",
+        "description": "Cup A is centered within 7 mm and the mark within 2.5 mm of the liquid surface. Knob rotation exceeds 3 rad, motor is off, and TCP is more than 53 mm away with no knob contact."
+      },
+      {
+        "id": "start_a",
+        "description": "Motor running at the A position after physical key actuation. Key travel exceeds 1.15 mm under contact and subsequently drops below 0.38 mm."
+      },
+      {
+        "id": "measure_and_raise_a",
+        "description": "A usable reading follows 6 continuous s within 2 rpm of 60 rpm, with cup speed below 3 mm/s and torque within 10\u2013100% of the scale. Motor off and tip more than 6 mm above rim."
+      },
+      {
+        "id": "rinse_and_drain",
+        "description": "Observe the spindle physically detached with the motor stopped. Rinse for at least 4 continuous s with 108 mm of immersed stir travel, then drain over the rinse cup for 8 continuous s with the tip at least 3 mm above the rim. Score the rinse from these observations even if A measurement failed."
+      },
+      {
+        "id": "seat_b",
+        "description": "The spindle was physically removed and is now refitted and locked. B is within 7 mm of measurement center and A is more than 90 mm away, both within 2 mm of the carrier support height."
+      },
+      {
+        "id": "immerse_and_start_b",
+        "description": "B uses the same 7 mm centering, 2.5 mm immersion and reset key travel below 0.38 mm; the motor is running."
+      },
+      {
+        "id": "measure_and_raise_b",
+        "description": "Same 6 s of speed and cup stability and 10\u2013100% torque validity for B. Motor off, spindle speed below 0.7 rpm, tip more than 6 mm above the rim and TCP at least 140 mm from the knob. During B's measurement, stand drift is below 4 mm. Cup B stays below 12\u00b0 tilt and spills no particles. At the end, the motor is off, measured rotor speed is below 0.7 rpm and the rotor stays more than 6 mm above B's rim."
+      }
+    ]
+  }
+}

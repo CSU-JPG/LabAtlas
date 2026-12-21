@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "task_id": "ammonia_fountain",
+  "seed": 42,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "load_both_reagents",
+        "description": "The generator holds at least 245 mg and 395 mg of the two modeled portions, measured from parcels actually received. The spoon has been released."
+      },
+      {
+        "id": "seal_and_mix_generator",
+        "description": "The straight stopper is seated with depth at least 12.5 mm and was pressed to at least 16 mm during bilateral grasp. The held flask has tilt travel at least 0.60 rad, at least 5\u00b0 change from the grasp reference."
+      },
+      {
+        "id": "collect_ammonia",
+        "description": "Collected fraction reaches at least 0.96. The generator is held while sealed and mixed, outlet lateral error is strictly below 9.4 mm, outlet height strictly between 5.5 and 16 mm above the mouth, and the projected passage is less than 6 mm from the axis. The process adds 1/3 of capacity per second in that position."
+      },
+      {
+        "id": "confirm_with_damp_litmus",
+        "description": "The wetted length reaches at least 5 mm after at least 0.15 s of wetting, then the strip is exposed for at least 9.5 continuous seconds while gas is delivered. At least 99.5% of the modeled wet-end colour change is reached, and bilateral grasp on the strip has ended. Also verify that the outlet has left the collector opening: its height is at or below the mouth or its radial offset is at least 9.4 mm."
+      },
+      {
+        "id": "seat_fountain_stopper",
+        "description": "The held stopper is pressed at least 7 mm. After neck contact, bore-axis error is below 1.5 mm, engagement is at least 4 mm, axis component exceeds 0.996, and the last 30 physics samples have position spread below 0.5 mm. The stopper stays seated for 30 physics samples after release. Adequate gas is collected and the generator outlet is clear."
+      },
+      {
+        "id": "immerse_water_intake",
+        "description": "Intake tip is less than 33 mm from the beaker axis, above 1 mm from its origin and strictly more than 3 mm below the water surface. Tube speed is less than 17 mm/s and bilateral grasp has ended. The released intake remains submerged for 30 physics samples."
+      },
+      {
+        "id": "open_stopcock_valve",
+        "description": "With adequate gas collected and the intake released underwater, confirm a fresh opening from a physically closed valve with bilateral finger contact. The valve is then released at a live angle of at least 80\u00b0 absolute rotation while the stopper is sealed and the intake is still submerged and released."
+      },
+      {
+        "id": "squeeze_bulb_and_observe_fountain",
+        "description": "The first physical trigger occurs after the valve has physically reached its target opening and been released with the seal and intake ready, with the starter bulb bilaterally grasped at at least 50% of its travel. After triggering and release, the sealed flask accumulates at least 175 mL of water and 17.5 simulated seconds of fountain activity. Water transfer and the fountain timer pause when the seal, submerged intake or physical valve opening is lost. Both the valve and bulb are released. Hand distances are recorded for diagnosis. Record any water loss or mass-balance discrepancy for diagnosis."
+      }
+    ]
+  }
+}

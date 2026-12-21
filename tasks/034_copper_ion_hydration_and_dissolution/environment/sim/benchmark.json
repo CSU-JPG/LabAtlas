@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "task_id": "copper_aqua_complex",
+  "seed": 98,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "copper_added",
+        "description": "The correct tube catches 0.12 \u00b1 0.012 g of its own dry material while both tubes contain less than 0.05 mL water. Across the procedure, each tube may receive at most 0.012 g of dry material and 0.4 mL of water from the incorrect cup, and must remain within 5 mm of its seat."
+      },
+      {
+        "id": "sand_added",
+        "description": "Both tubes hold 0.12 \u00b1 0.012 g of their own dry solid and stay under 0.05 mL water for at least 1.5 s. The 1.5 s window begins after step 1. Sand delivered before step 1 may total at most 0.012 g."
+      },
+      {
+        "id": "copper_water",
+        "description": "The copper tube receives 8.0 \u00b1 0.8 mL from the matching water cup and at least 95% of its copper sulfate dissolves."
+      },
+      {
+        "id": "sand_water",
+        "description": "The sand tube receives 8.0 \u00b1 0.8 mL from its own water cup and at least 0.108 g sand remains undissolved. Before step 3 passes, the sand tube must receive strictly less than 0.05 mL from its own water cup."
+      },
+      {
+        "id": "compared",
+        "description": "Both mixtures remain correct for 2.5 s while all cups are within 15 mm of their start and upright (vertical-axis cosine \u2265 0.99), and the tubes stay within 5 mm of their seats. Start the final comparison window after step 4. Each listed state must hold throughout the window."
+      }
+    ]
+  }
+}

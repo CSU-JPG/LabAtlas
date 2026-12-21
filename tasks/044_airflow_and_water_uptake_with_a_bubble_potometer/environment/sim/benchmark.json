@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "task_id": "bubble_potometer_wind",
+  "seed": 0,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "stage1_open_valve_and_reset_bubble",
+        "description": "Observe the stopcock open at least 25\u00b0 and the bubble return to the start region, at most 7 mm on the scale."
+      },
+      {
+        "id": "stage2_close_valve_and_start_still_timer",
+        "description": "After a real open\u2013zero\u2013close cycle, start a fresh 30 s countdown with the valve closed below 25\u00b0 and the fan off."
+      },
+      {
+        "id": "stage3_retract_clear_still_wait",
+        "description": "Fan remains off and for the remainder after a 2.5 s retraction window the TCP stays outside the scale region or at least 1.09 m high. The timer completes and a reading exists. Use a newly started full countdown and keep the stopcock closed for the entire measurement."
+      },
+      {
+        "id": "stage4_reset_bubble_and_close_valve",
+        "description": "With the fan off, observe a distinct second open\u2013zero\u2013close cycle (25\u00b0 open threshold, bubble at most 7 mm at zero). The still-air timed observation need not have scored."
+      },
+      {
+        "id": "stabilize_fan",
+        "description": "Observe the currently plugged-in fan continuously in setting 1 for at least 3 s with a measured rotor peak above 200\u00b0/s during that activation."
+      },
+      {
+        "id": "stage5_fan_on_stabilize_rezero_and_start_wind_timer",
+        "description": "During the same stabilized activation at setting 1, open to at least 25\u00b0, return the bubble to at most 7 mm, close below 25\u00b0, and start a fresh 30 s countdown. Changing fan mode clears the wind reset."
+      },
+      {
+        "id": "stage6_wind_wait_and_turn_off_fan",
+        "description": "Complete a fresh 30 s wind countdown started after stabilized airflow and zeroing, with the valve closed, fan plugged in and in setting 1 throughout. Keep the TCP clear after the 2.5 s retraction window and each instrument under 15 mm displacement during the measurement. Finish with the fan off and rotor below 40\u00b0/s. Record a comparison where both readings are available."
+      }
+    ]
+  }
+}

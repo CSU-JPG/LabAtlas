@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "task_id": "projection_spectroscope_filter_transmission",
+  "seed": 42,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "step1_insert_empty_frame",
+        "description": "Frame is within 8 mm in each horizontal axis, 5 mm in height and 8\u00b0 of upright, released for 0.15 s. Release is a jaw gap of at least 14 mm or TCP at least 35 mm from the handle."
+      },
+      {
+        "id": "step2_slide_marker_red_end",
+        "description": "The marker stays within 6 mm of the red endpoint with the TCP at least 35 mm clear of the marker for 0.15 s."
+      },
+      {
+        "id": "step3_withdraw_observe_full_spectrum",
+        "description": "For 1.2 s the empty frame is seated and released, the beam and screen view are clear, red-filter coverage is below 5%, and transmission exceeds 95%."
+      },
+      {
+        "id": "step4_return_empty_frame_to_rack",
+        "description": "The empty frame has been in the holder. It is then released in its rack slot within 12 mm horizontally, 8 mm vertically and 8\u00b0 of upright for 0.15 s."
+      },
+      {
+        "id": "step5_insert_red_filter_frame",
+        "description": "The red frame meets the same seating and release conditions as the empty frame for 0.15 s and covers at least 95% of the beam."
+      },
+      {
+        "id": "step6_withdraw_observe_red_band",
+        "description": "For 1.5 s the red frame is seated and released, the beam and screen view are clear, coverage is at least 95%, short-wavelength intensity is below 2%, and red intensity exceeds 85%."
+      }
+    ]
+  }
+}

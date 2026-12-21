@@ -1,0 +1,36 @@
+id: PHYWE-02425-00
+model: PHYWE 02425-00 with 02417-04 cable release
+units: {length: m, mass: kg, inertia: kg*m^2, up: Z, origin: bench under wheel}
+manufacturer:
+  wheel_diameter: 0.130
+  wheel_mass: 0.470
+  axial_inertia: 0.001
+  cord_supplied_length: 0.800
+  spindle_radius_in_p2131880: 0.0025
+  end_shutter_diameter: 0.020
+setup:
+  wheel_start: 0.822
+  wheel_unwound: 0.145
+  anchor_z: 0.945
+  anchor_x: 0.083
+  axle_halfspan: 0.094
+  rim_halfwidth: 0.010
+  inner_radius: 0.049
+  wire_radius: 0.00135
+  hole_radius: 0.0020
+  pin_travel: 0.014
+  trigger_pos: [0.294, -0.080, 0.592]
+  scale_pos: [0.170, -0.044]
+  marker_travel: 0.026
+  stand_upright_x: -0.128
+  cord_visual_radius: 0.00032
+sources:
+  product: https://www.phywe.com/physics/mechanics/dynamics-motion/maxwell-wheel_492_1423/
+  release: https://www.phywe.com/physics/mechanics/dynamics-motion/holding-device-with-cable-release_472_1403/
+  procedure: https://phywe-itemservice.s3.eu-central-1.amazonaws.com/sites/DMS-Phywe/PROD/de-DE/item/phy_itemtestinstruction/P2/P2131880/P2131880_en.pdf
+  base_photo: https://cdn02.plentymarkets.com/jd5w7us67fek/item/images/285/full/02007-55-1627218224.jpg
+  release_photo: https://cdn02.plentyone.com/jd5w7us67fek/item/images/472/full/02417-04-1627219141.jpg
+  wheel_photo: https://cdn02.plentyone.com/jd5w7us67fek/item/images/492/full/02425-00-1627219206.jpg
+  setup_photo: https://cdn02.plentymarkets.com/jd5w7us67fek/item/images/26974/middle/p2131810-1739421293.jpg
+  detail_photo: https://tpmpathome.univ-lille.fr/roue_de_maxwell/version_standart_en_ligne/res/20210122_090628.jpg
+

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "task_id": "pcr_thermal_cycle",
+  "seed": 42,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "load_a",
+        "description": "With lid opening at least 85°, sealed A is released upright in well A1 for 0.25 simulated seconds. Radial error ≤0.65 mm, height error ≤1 mm, tilt ≤5°, speed <3 mm/s, and no finger contact."
+      },
+      {
+        "id": "load_b",
+        "description": "With the lid open at least 85°, sealed B meets the same placement thresholds as step 1 in A2 for 0.25 simulated seconds."
+      },
+      {
+        "id": "close_lid",
+        "description": "Absolute lid angle ≤2° with both tubes still satisfying their well placement thresholds, sustained for 0.25 simulated seconds."
+      },
+      {
+        "id": "start_preset",
+        "description": "After step 3, a new physical fingertip contact on the displayed Run button starts the demo with the lid closed and both sealed tubes seated. Hit box limits relative to its center are ±21.5 mm horizontally, ±9.5 mm vertically and ±1.5 mm in depth. For this step only, each seated tube must move at less than 3 mm/s, computed from the 3D distance between its actual world positions on consecutive physics ticks divided by the elapsed simulation time."
+      },
+      {
+        "id": "open_after_unlock",
+        "description": "The simulated demo reaches its ready-to-open state 25 simulated seconds after accepted Run contact. Afterwards the lid reaches at least 85° opening and stays there for 0.25 simulated seconds."
+      },
+      {
+        "id": "return_a",
+        "description": "With the device ready to open and lid at least 85° open, sealed A is released in rack slot H1 for 0.25 simulated seconds. Radial and height errors each ≤1 mm, tilt ≤5°, speed <3 mm/s, and no finger contact."
+      },
+      {
+        "id": "return_b",
+        "description": "With the device ready to open and the lid at least 85° open, B meets the same released placement thresholds in H5 for 0.25 simulated seconds."
+      },
+      {
+        "id": "close_final_lid",
+        "description": "Absolute lid angle ≤2° with both sealed tubes satisfying their respective return-slot thresholds for 0.25 simulated seconds."
+      }
+    ]
+  }
+}

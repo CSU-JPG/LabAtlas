@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit-and-integrity:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install scientific dependencies and package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy==2.3.1 scipy==1.17.0 PyYAML==6.0.3 Pillow==12.3.0
+          python -m pip install --no-deps -e .
+      - name: Syntax check scripts and modules
+        run: |
+          bash -n docker/*.sh simbench/scripts/*.sh
+          python -B -m compileall -q simbench scripts
+          python -B -c "import simbench.harbor.__main__ as m; assert callable(m.main)"
+      - name: Run framework and release-integrity tests
+        run: python -B -m unittest discover -s tests -p "test_*.py" -v
+      - name: Run offline task-level tests
+        run: |
+          set -euo pipefail
+          for t in $(find tasks -name "test_*.py" | sort); do
+            echo "--- $t ---"
+            python -B "$t"
+          done

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "task_id": "sugar_water_bath",
+  "seed": 42,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "dose_cold",
+        "description": "A grasped and lifted scoop aligns above the cold beaker opening within 11 mm with a vertical lip clearance of 10\u2013100 mm. The cold beaker catches at least 0.475 g from that scoop with a receiving opening with a 9\u201348 mm lip clearance."
+      },
+      {
+        "id": "dose_warm",
+        "description": "Apply the same alignment, delivery and mass limits to the corresponding warm scoop and beaker."
+      },
+      {
+        "id": "return_scoops",
+        "description": "Both scoops were actually moved by the gripper. Each is back within 5 mm and 7\u00b0 of its starting pose, moving slower than 18 mm/s with the fingers released."
+      },
+      {
+        "id": "set_timers",
+        "description": "Both instrument settings are 10 s after native fingertip button contact. The countdowns have not started."
+      },
+      {
+        "id": "place_beakers",
+        "description": "Bath contact and rack support are detected for each beaker. Both stay steady for 0.10 s after release within 3 mm horizontally and 1 mm vertically of the rack seat, with under 3\u00b0 tilt, 15 mm/s and 0.10 rad/s. Immersion and seating occur within 5 s of the corresponding other-beaker events."
+      },
+      {
+        "id": "start_timers",
+        "description": "After both cups are placed, each start button is pressed and released once by physical fingertip contact. The starts are within 3 s of one another."
+      },
+      {
+        "id": "compare",
+        "description": "Each timer runs its 10 s countdown after physical setup and remains at zero for at least one simulated second while both cups stay seated. Each correctly dosed sample is compared at age 15 s after its first water contact within one physics tick and the intended temperatures within 0.5 \u00b0C. Record both residues and their difference."
+      }
+    ]
+  }
+}

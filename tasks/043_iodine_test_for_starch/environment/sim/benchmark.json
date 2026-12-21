@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "task_id": "starch_iodine",
+  "seed": 42,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "dispense_starch",
+        "description": "A contacted, held stroke reaches at least 97% of plunger travel. The matching cup receives 5.00 ± 0.25 mL from its own sampler, contains at most 0.00001 mL of the other sample, and the sampler has at most 0.25 mL left."
+      },
+      {
+        "id": "return_starch_sampler",
+        "description": "The sampler has been moved while held and is released without current robot contact. It is within 5 mm and 6° of its starting pose, at no more than 15 mm/s and 0.15 rad/s."
+      },
+      {
+        "id": "dispense_water",
+        "description": "Apply the same measured-stroke, delivered-volume and provenance limits as the starch sample, with the water sampler and the water cup."
+      },
+      {
+        "id": "return_water_sampler",
+        "description": "Apply the same 5 mm, 6°, 15 mm/s and 0.15 rad/s return limits as for the starch sampler."
+      },
+      {
+        "id": "iodine_starch",
+        "description": "Count three contacted, held strokes at 97% or more, each followed by a reset at 8% or less. At the full stroke, the nozzle is above the liquid with its outer radius inside the opening by at least 0.1 mm. The cup receives 0.150 ± 0.002 mL iodine."
+      },
+      {
+        "id": "iodine_water",
+        "description": "Apply the same three measured press/reset, nozzle and volume checks to the water cup."
+      },
+      {
+        "id": "return_iodine",
+        "description": "After being moved while held, the dispenser is released within 5 mm and 6° of the start pose, at no more than 15 mm/s and 0.15 rad/s."
+      },
+      {
+        "id": "mix_starch",
+        "description": "The cup contains starch sample and iodine. Observe a 5.0 ± 0.5 s held window at least 15 mm above home, tilt at most 15.25°, speed at most 0.20 m/s and angular speed at most 2 rad/s. Require motion at 10 mm/s equivalent speed for at least 65% of the window, path at least 20 mm, and reciprocation across 4 mm translation or 3° rotation."
+      },
+      {
+        "id": "mix_water",
+        "description": "The cup contains water sample and iodine. Observe its own 5.0 ± 0.5 s held window with the same lift, speed and reciprocation limits."
+      },
+      {
+        "id": "settle_cups",
+        "description": "Both cups are within 5 mm and 6° of their marks, with speed at most 3 mm/s and angular speed at most 0.05 rad/s for 3 continuous seconds after release. Keep both correct sample volumes and three valid iodine doses in each cup. Record colours as observations."
+      }
+    ]
+  }
+}

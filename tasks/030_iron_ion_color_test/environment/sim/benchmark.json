@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "task_id": "iron_ion_test",
+  "seed": 42,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "relative_error_tolerance": 0.1,
+    "criteria": [
+      {
+        "id": "iron_iii_sample",
+        "description": "Iron(III) tube receives 5.00 mL of its matched sample within ±0.50 mL. Other sample volume is less than 0.00001 mL. Its cup is within 7 mm of its settled initial position and its up-axis dot product with world up is at least 0.995. The sample interval is 4.50–5.50 mL, endpoints included. Neither tube has received reagent."
+      },
+      {
+        "id": "iron_ii_sample",
+        "description": "Iron(II) tube receives 5.00 mL of its matched sample within ±0.50 mL. Other sample volume is less than 0.00001 mL. Its cup is within 7 mm of its settled initial position and its up-axis dot product with world up is at least 0.995. The sample interval is 4.50–5.50 mL, endpoints included. Neither tube has received reagent."
+      },
+      {
+        "id": "aspirate_indicator",
+        "description": "The dropper holds at least 0.24 mL drawn from the simulated reagent bottle. This occurs after preparing both samples and before any reagent reaches a tube."
+      },
+      {
+        "id": "dose_iron_iii",
+        "description": "Exactly three reagent drops contact the liquid inside the Iron(III) tube, Each of the three drops was released from at least 4 mm above the rim at that instant. Reagent must not land in this tube before the preceding step passes."
+      },
+      {
+        "id": "dose_iron_ii",
+        "description": "Exactly three reagent drops contact the liquid inside the Iron(II) tube, Each of the three drops was released from at least 4 mm above the rim at that instant. Reagent must not land in this tube before the preceding step passes."
+      },
+      {
+        "id": "compare_and_return",
+        "description": "For 2 simulated seconds the dropper is upright and released within 7 mm of its settled initial position at the bottle, and each tube has three landed drops. The red sample is within 0.015 per RGB channel of its reacted colour, the control within 0.035 of its initial colour, and their RGB separation is at least 0.35. Upright means up-axis dot product at least 0.995. The RGB distance is Euclidean."
+      }
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="r1_arm_kinematics">
+  <joint name="left_arm_joint1">
+    <origin xyz="-0.0011149 0.0446 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.8798" upper="2.8798" effort="40" velocity="20.944" />
+  </joint>
+  <joint name="left_arm_joint2">
+    <origin xyz="0 0.1061 0" rpy="0 0 0" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper="3.2289" effort="40" velocity="20.944" />
+  </joint>
+  <joint name="left_arm_joint3">
+    <origin xyz="-0.34928 0.019998 0" rpy="0 0 0" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-3.3161" upper="0" effort="27" velocity="7.5398" />
+  </joint>
+  <joint name="left_arm_joint4">
+    <origin xyz="0.02735 0.069767 0" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-2.8798" upper="2.8798" effort="7" velocity="25.133" />
+  </joint>
+  <joint name="left_arm_joint5">
+    <origin xyz="0.2463 -0.00049894 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.6581" upper="1.6581" effort="7" velocity="25.133" />
+  </joint>
+  <joint name="left_arm_joint6">
+    <origin xyz="0.058249 0.00050025 0" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-2.8798" upper="2.8798" effort="7" velocity="25.133" />
+  </joint>
+  <joint name="left_gripper_joint">
+    <origin xyz="0.1039 0 0" rpy="0 0 0" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <joint name="right_arm_joint1">
+    <origin xyz="-0.0011145 -0.0446 0" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <limit lower="-2.8798" upper="2.8798" effort="40" velocity="20.944" />
+  </joint>
+  <joint name="right_arm_joint2">
+    <origin xyz="0 -0.1061 0" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="0" upper="3.2289" effort="40" velocity="20.944" />
+  </joint>
+  <joint name="right_arm_joint3">
+    <origin xyz="-0.34928 -0.020002 0" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.3161" upper="0" effort="27" velocity="7.5398" />
+  </joint>
+  <joint name="right_arm_joint4">
+    <origin xyz="0.02735 -0.069767 0" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-2.8798" upper="2.8798" effort="7" velocity="25.133" />
+  </joint>
+  <joint name="right_arm_joint5">
+    <origin xyz="0.2463 0.00050106 0" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <limit lower="-1.6581" upper="1.6581" effort="7" velocity="25.133" />
+  </joint>
+  <joint name="right_arm_joint6">
+    <origin xyz="0.058249 -0.00049975 0" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-2.8798" upper="2.8798" effort="7" velocity="25.133" />
+  </joint>
+  <joint name="right_gripper_joint">
+    <origin xyz="0.1039 0 0" rpy="0 0 0" />
+    <axis xyz="0 0 0" />
+  </joint>
+</robot>

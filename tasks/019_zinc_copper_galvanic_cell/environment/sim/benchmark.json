@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "task_id": "zinc_copper_cell",
+  "seed": 0,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "electrodes",
+        "description": "The lower ends intersect the designated liquids for 0.5 s without jaw contact on either electrode. The connection ends stay at least 2 mm above the cup rims."
+      },
+      {
+        "id": "bridge_seated",
+        "description": "One gel disk contacts each liquid for 0.5 s while the jaws are clear of the bridge and both electrodes remain wetted correctly. Both electrodes remain in their original solutions."
+      },
+      {
+        "id": "open_reading",
+        "description": "For 0.5 s, both ionic contacts remain closed, there are no paired electrical contacts at any of the four clips, and the measured needle is within one division of zero. Both electrodes remain in their original solutions."
+      },
+      {
+        "id": "closed_reading",
+        "description": "For 0.5 s with ionic path closed and jaws off the clips, the contact solver sees both intact lead paths, with under 1 mm anchor gap. Measured deflection exceeds +1.5 divisions and is within one division of the simulated meter target. Both electrodes remain in their original solutions."
+      },
+      {
+        "id": "bridge_removed",
+        "description": "After the bridge has actually connected both solutions with both leads intact, keep the leads and electrodes connected while lifting the bridge. Both tips clear the rim by more than 5 mm and the ionic path stays open for 0.5 simulated seconds."
+      },
+      {
+        "id": "final_reading",
+        "description": "After a wired removal of the bridge, the still-wired cell shows a physical needle within one division of zero for 0.5 s, with both electrodes remaining in their solutions."
+      }
+    ]
+  }
+}

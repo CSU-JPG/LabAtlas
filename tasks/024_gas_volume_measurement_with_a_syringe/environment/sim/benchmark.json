@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "task_id": "gas_syringe_volume",
+  "seed": 68,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "marker1_aligned",
+        "description": "Before meaningful gas production, the cradle base and blue marker receive robot contact above 0.04 N. The marker and the piston are within 2.8 mm of the initial piston position, with no actuator contact above 0.04 N."
+      },
+      {
+        "id": "cradle_tilted_and_poured",
+        "description": "The cradle reaches at least 60\u00b0 for 0.85 s with measured handle contact, and at most 5% of the powder remains in the cup."
+      },
+      {
+        "id": "upright_released_observing",
+        "description": "The cradle is within 2.5\u00b0 of upright, the gas path remains intact, both hands clear all instrument contacts over 0.04 N, and the piston has advanced at least 8 mL."
+      },
+      {
+        "id": "marker2_aligned",
+        "description": "The reaction reaches 96% completion and the untouched piston stays below 0.6 mm/s for 1.2 s. The contacted red marker must then align within 2.8 mm. The red marker must receive fresh contact after the piston has settled. Motion above the speed threshold restarts the wait."
+      },
+      {
+        "id": "marker2_locked",
+        "description": "The rail and lock lever each receive more than 0.04 N contact. The lock reaches at least 62\u00b0 and physically brakes the marker."
+      },
+      {
+        "id": "withdrawn_and_verified",
+        "description": "After the live piston has settled, both markers stay aligned within 2.8 mm for 1.5 s with the red marker locked, cradle upright, gas path intact, and no robot contact over 0.04 N."
+      }
+    ]
+  }
+}

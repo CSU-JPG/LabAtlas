@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "task_id": "hookes_law",
+  "seed": 42,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 144000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "relative_error_tolerance": 0.1,
+    "criteria": [
+      {
+        "id": "observe_50g",
+        "description": "A stack of 1 released 50 g masses is supported by physical contact and centered within 10 mm of the tray. Adjacent stack levels are within 2.5 mm of their expected height. Keep this state for at least 2 s. Over a continuous final 0.25 s, the tray speed is at most 5 mm/s vertically and extension falls within 32.70 mm \u00b110% (29.43\u201335.97 mm, inclusive)."
+      },
+      {
+        "id": "observe_100g",
+        "description": "A stack of 2 released 50 g masses is supported by physical contact and centered within 10 mm of the tray. Adjacent stack levels are within 2.5 mm of their expected height. Keep this state for at least 2 s. Over a continuous final 0.25 s, the tray speed is at most 5 mm/s vertically and extension falls within 65.40 mm \u00b110% (58.86\u201371.94 mm, inclusive). The masses already measured in the preceding step must stay in the stack."
+      },
+      {
+        "id": "observe_150g",
+        "description": "A stack of 3 released 50 g masses is supported by physical contact and centered within 10 mm of the tray. Adjacent stack levels are within 2.5 mm of their expected height. Keep this state for at least 2 s. Over a continuous final 0.25 s, the tray speed is at most 5 mm/s vertically and extension falls within 98.10 mm \u00b110% (88.29\u2013107.91 mm, inclusive). The masses already measured in the preceding step must stay in the stack."
+      },
+      {
+        "id": "return_masses",
+        "description": "All three upright masses are in distinct box slots, each within 10 mm horizontally and 2.5 mm vertically. They are released and remain below or equal to 5 mm/s and 0.05 rad/s for at least 0.25 s. The tray pointer is within 2 mm of zero and has at most 5 mm/s vertical speed over the same interval. Each mass's vertical axis has a world up component of at least 0.995 (tilt about 5.73\u00b0 or less)."
+      }
+    ]
+  }
+}

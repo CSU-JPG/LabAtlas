@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "task_id": "ramp_car_distance",
+  "seed": 42,
+  "instruction": "instruction.md",
+  "budget": {
+    "wall_seconds": 7200,
+    "max_steps": 288000,
+    "max_images": 1600,
+    "max_free_images": 100,
+    "resets": 2
+  },
+  "scoring": {
+    "policy": "independent_progress",
+    "criteria": [
+      {
+        "id": "place_and_wait_at_5cm",
+        "description": "Confirm physical cart grasp, the support lock, gate within 1 mm of seated, cart front within 2 mm of the gate, all wheels supported on the ramp and no robot-cart contact for two seconds. Wheel height must be within 2 mm of the expected contact plane and the footprint within 0.2 mm of the ramp bounds. The initial 5 cm support must not be unlocked before the first stop."
+      },
+      {
+        "id": "release_and_measure_at_5cm",
+        "description": "After valid placement with the support locked at this height, raise the gate and let the cart roll forward on its own. Require the cart to start behind the gate, come to rest before rolling, then move its front more than 2 mm past the gate and more than 2 mm forward with the gate raised over 1 mm. Robot contact during the release invalidates it. Record stopping and distance evidence when available."
+      },
+      {
+        "id": "lock_at_10cm",
+        "description": "Observe two-finger pin contact with at most 40 ms between contacts, pin withdrawal of at least 29 mm, then the pin within 1 mm of seated and the release surface at 10 cm ± 1 mm."
+      },
+      {
+        "id": "place_and_wait_at_10cm",
+        "description": "Confirm physical cart grasp, the support lock, gate within 1 mm of seated, cart front within 2 mm of the gate, all wheels supported on the ramp and no robot-cart contact for two seconds. Wheel height must be within 2 mm of the expected contact plane and the footprint within 0.2 mm of the ramp bounds. Use physical cart-grasp evidence after the new setting is locked."
+      },
+      {
+        "id": "release_and_measure_at_10cm",
+        "description": "After valid placement with the support locked at this height, raise the gate and let the cart roll forward on its own. Require the cart to start behind the gate, come to rest before rolling, then move its front more than 2 mm past the gate and more than 2 mm forward with the gate raised over 1 mm. Robot contact during the release invalidates it. Record stopping and distance evidence when available."
+      },
+      {
+        "id": "lock_at_15cm",
+        "description": "Observe two-finger pin contact with at most 40 ms between contacts, pin withdrawal of at least 29 mm, then the pin within 1 mm of seated and the release surface at 15 cm ± 1 mm."
+      },
+      {
+        "id": "place_and_wait_at_15cm",
+        "description": "Confirm physical cart grasp, the support lock, gate within 1 mm of seated, cart front within 2 mm of the gate, all wheels supported on the ramp and no robot-cart contact for two seconds. Wheel height must be within 2 mm of the expected contact plane and the footprint within 0.2 mm of the ramp bounds. Use physical cart-grasp evidence after the new setting is locked."
+      },
+      {
+        "id": "release_and_measure_at_15cm",
+        "description": "After valid placement with the support locked at this height, raise the gate and let the cart roll forward on its own. Require the cart to start behind the gate, come to rest before rolling, then move its front more than 2 mm past the gate and more than 2 mm forward with the gate raised over 1 mm. Robot contact during the release invalidates it. Record stopping and distance evidence when available."
+      }
+    ]
+  }
+}

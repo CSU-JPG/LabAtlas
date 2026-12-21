@@ -1,0 +1,6 @@
+NVIDIA Isaac Sim 6.2.0, isaacsim.robot_motion.motion_generation extension, motion_policy_configs/franka.
+The robot_descriptor.yaml is unmodified, including its Apache-2.0 notice.
+franka_kinematics.urdf is derived from lula_franka_gen.urdf, removing only unused visual/collision tags with ROS package mesh references.
+The simulation visual/collision robot remains the task-local USD. SDK package notice retained.
+Documentation: https://docs.isaacsim.omniverse.nvidia.com/6.2.0/manipulators/manipulators_lula_kinematics.html
+Public upstream: https://github.com/isaac-sim/IsaacSim/tree/main/source/deprecated/isaacsim.robot_motion.motion_generation/motion_policy_configs/franka
