@@ -12,10 +12,11 @@ except ImportError:
 
 SIM = Path(__file__).resolve().parents[1] / "environment" / "sim"
 sys.path.insert(0, str(SIM))
-from model.pipettor_interface import set_volume
-from model.pipette_metering import PipetteStrokeCycle
-from model.process import MaterialState, TitrationProcess
-from scoring import Checks, CRITERIA
+if Usd is not None:
+    from model.pipettor_interface import set_volume
+    from model.pipette_metering import PipetteStrokeCycle
+    from model.process import MaterialState, TitrationProcess
+    from scoring import Checks, CRITERIA
 
 # Native tip positions, resting displacement and stop readbacks from
 ABOVE_ACID = np.array([-.17533910274505615, -.8873335719108582, 1.0196533203125])
