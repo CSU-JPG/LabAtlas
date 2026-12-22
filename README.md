@@ -1,10 +1,9 @@
 <h1 align="center"><a href="https://csu-jpg.github.io/LabAtlas.github.io/"><img src="docs/assets/logo.svg" alt="" height="44" align="top"></a>&nbsp;LabAtlas</h1>
 
-<!-- TODO: Replace XXXX.XXXXX with the published arXiv ID and confirm the Hugging Face dataset URL once public. -->
 <p align="center">
   <a href="https://csu-jpg.github.io/LabAtlas.github.io/"><img src="https://img.shields.io/badge/Website-LabAtlas-1e3a5f?logo=googlechrome&logoColor=white" alt="Website"></a>
   <a href="https://csu-jpg.github.io/LabAtlas.github.io/#/leaderboard"><img src="https://img.shields.io/badge/Leaderboard-live-0f766e" alt="Leaderboard"></a>
-  <a href="https://arxiv.org/abs/XXXX.XXXXX"><img src="https://img.shields.io/badge/arXiv-paper-b31b1b?logo=arxiv&logoColor=white" alt="arXiv"></a>
+  <a href="https://arxiv.org/abs/2612.35038"><img src="https://img.shields.io/badge/arXiv-2612.35038-b31b1b?logo=arxiv&logoColor=white" alt="arXiv"></a>
   <a href="https://huggingface.co/datasets/CSU-JPG/LabAtlas"><img src="https://img.shields.io/badge/Hugging%20Face-dataset-ffbd45?logo=huggingface&logoColor=1f2937" alt="Hugging Face"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-2563eb" alt="License: Apache-2.0"></a>
 </p>
@@ -162,6 +161,7 @@ See [`docs/setup.md`](docs/setup.md) for system prerequisites, adjusting local c
 @article{fu2026labatlas,
   title   = {Measuring progress in embodied {AI} for autonomous scientific experimentation},
   author  = {Fu, Yuming and Luo, Yiming and Zeng, Lirong and Tang, Jiahao and Chen, Feifei and Ye, Yixuan and Li, Linjie and Yang, Bai and Han, Haochen and Xin, Wenci and Tian, Xuehao and Wu, Weijia and Wang, Alex Jinpeng},
+  journal = {arXiv preprint arXiv:2612.35038},
   year    = {2026}
 }
 ```
