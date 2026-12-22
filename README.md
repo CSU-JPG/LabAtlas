@@ -158,10 +158,13 @@ See [`docs/setup.md`](docs/setup.md) for system prerequisites, adjusting local c
 ## Citation
 
 ```bibtex
-@article{fu2026labatlas,
-  title   = {Measuring progress in embodied {AI} for autonomous scientific experimentation},
-  author  = {Fu, Yuming and Luo, Yiming and Zeng, Lirong and Tang, Jiahao and Chen, Feifei and Ye, Yixuan and Li, Linjie and Yang, Bai and Han, Haochen and Xin, Wenci and Tian, Xuehao and Wu, Weijia and Wang, Alex Jinpeng},
-  journal = {arXiv preprint arXiv:2612.35038},
-  year    = {2026}
+@misc{fu2026measuringprogressembodiedai,
+  title         = {Measuring progress in embodied {AI} for autonomous scientific experimentation},
+  author        = {Yuming Fu and Yiming Luo and Lirong Zeng and Feifei Chen and Jiahao Tang and Yixuan Ye and Linjie Li and Yang Bai and Haochen Han and Wenci Xin and Xuehao Tian and Weijia Wu and Alex Jinpeng Wang},
+  year          = {2026},
+  eprint        = {2612.35038},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.35038}
 }
 ```
