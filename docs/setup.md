@@ -209,9 +209,10 @@ Open `scoring_evidence.json` in each `published/` directory to inspect the rewar
 
 ## Unit Tests
 
-Run the GPU-free framework and release-integrity tests on Python 3.12:
+Step 3 installs `labatlas` with `--no-deps` to keep the host Harbor environment minimal. Install the project dependencies first before running the GPU-free framework and release-integrity tests on Python 3.12:
 
 ```bash
+python -m pip install -e .
 python -B -m unittest discover -s tests -p "test_*.py" -v
 ```
 
@@ -224,3 +225,4 @@ python -B -m unittest discover -s tests -p "test_*.py" -v
 | GPU / CDI device not found | Run `sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml`, check `nvidia-ctk cdi list`, and export `LABATLAS_GPU_DEVICE='nvidia.com/gpu=0'`. |
 | `Explicit prior Isaac Sim license agreement required` | Review the [Isaac Sim container terms](https://catalog.ngc.nvidia.com/orgs/nvidia/containers/isaac-sim) and export `LABATLAS_ACCEPT_ISAAC_EULA=Y`. |
 | `Existing scene differs` or `Existing expert trajectory differs` | Remove the stale staged folder/file under `tasks/<task>/` and re-run `python scripts/prepare_assets.py data`. |
+| Isaac Sim container cannot read `.tools/isaac-shader-cache` | If you reuse an existing shader cache directory with mode `0700`, grant read/traverse permissions to container UID `1234` (e.g., `chmod -R a+rX .tools/isaac-shader-cache`). |

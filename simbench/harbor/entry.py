@@ -628,7 +628,7 @@ def run_selected(args):
                            if args.agent in (*MODEL_AGENTS, "oracle") else None)
         env = cli_environment()
         result = subprocess.run([argv[0], "--version"], cwd=ROOT, env=env,
-                                capture_output=True, text=True, timeout=10)
+                                capture_output=True, text=True, timeout=30)
         if result.returncode or not re.search(r"(?<![\w.])0\.23\.0(?![\w.+-])", result.stdout + result.stderr):
             raise ValueError("Expected official Harbor CLI version " + PIN + ".")
         if args.check:

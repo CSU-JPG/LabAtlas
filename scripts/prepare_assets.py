@@ -6,9 +6,38 @@ import json
 from pathlib import Path
 import shutil
 import tempfile
+import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def _validate_scene_files(folder):
+    json_path = folder / "initial_scene.json"
+    try:
+        data = json.loads(json_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Invalid scene JSON: {json_path}") from exc
+    if not isinstance(data, dict) or not data:
+        raise ValueError(f"Invalid scene JSON: {json_path}")
+    usdc_path = folder / "initial_scene.usdc"
+    try:
+        with usdc_path.open("rb") as fh:
+            header = fh.read(8)
+    except OSError as exc:
+        raise ValueError(f"Invalid or empty USDC scene: {usdc_path}") from exc
+    if header != b"PXR-USDC":
+        raise ValueError(f"Invalid or empty USDC scene: {usdc_path}")
+
+
+def _validate_solution_file(source):
+    try:
+        with zipfile.ZipFile(source, "r") as zf:
+            has_array = any(info.filename.endswith(".npy") and info.file_size > 0 for info in zf.infolist())
+    except (zipfile.BadZipFile, OSError) as exc:
+        raise ValueError(f"Invalid or empty NPZ trajectory: {source}") from exc
+    if not has_array:
+        raise ValueError(f"Invalid or empty NPZ trajectory: {source}")
 
 
 def _restore_scene(scenes_root, target, name, verify_only):
@@ -18,6 +47,7 @@ def _restore_scene(scenes_root, target, name, verify_only):
         (folder / f).is_file() for f in ("initial_scene.json", "initial_scene.usdc")
     ):
         raise ValueError(f"Incomplete scene: {folder}")
+    _validate_scene_files(folder)
     files = {}
     for path in folder.rglob("*"):
         if path.is_symlink():
@@ -43,6 +73,7 @@ def _restore_solution(solutions_root, target, name, verify_only):
     dest = target / "tasks" / name / "solution" / "actions.npz"
     if not source.is_file() or source.is_symlink():
         raise ValueError(f"Missing expert trajectory: {source}")
+    _validate_solution_file(source)
     if dest.is_symlink():
         raise ValueError(f"Unexpected symbolic link: {dest}")
     if dest.exists():

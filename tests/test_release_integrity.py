@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+import zipfile
 
 from scripts.prepare_assets import restore
 
@@ -64,9 +65,12 @@ class ReleaseIntegrityTests(unittest.TestCase):
             sol_src = assets / "solutions" / task
             scene_src.mkdir(parents=True)
             sol_src.mkdir(parents=True)
-            (scene_src / "initial_scene.json").write_text("{}", encoding="utf-8")
-            (scene_src / "initial_scene.usdc").write_bytes(b"USD")
-            (sol_src / "actions.npz").write_bytes(b"NPZ")
+            (scene_src / "initial_scene.json").write_text(json.dumps({"physics_hz": 240}), encoding="utf-8")
+            (scene_src / "initial_scene.usdc").write_bytes(b"PXR-USDC\x00")
+            sol_file = sol_src / "actions.npz"
+            with zipfile.ZipFile(sol_file, "w") as zf:
+                zf.writestr("positions_rad.npy", b"\x93NUMPY\x01\x00")
+            npz_bytes = sol_file.read_bytes()
             (target / "tasks" / task / "environment" / "sim").mkdir(parents=True)
             (target / "tasks" / task / "solution").mkdir(parents=True)
 
@@ -83,10 +87,42 @@ class ReleaseIntegrityTests(unittest.TestCase):
             # Solutions-only stages only actions.npz.
             restore(assets, target, [task], verify_only=False, scenes=False, solutions=True)
             sol_dst = target / "tasks" / task / "solution" / "actions.npz"
-            self.assertEqual(sol_dst.read_bytes(), b"NPZ")
+            self.assertEqual(sol_dst.read_bytes(), npz_bytes)
 
             # Identical re-check succeeds; modified file raises FileExistsError.
             restore(assets, target, [task], verify_only=True)
             sol_dst.write_bytes(b"DIFF")
             with self.assertRaises(FileExistsError):
                 restore(assets, target, [task], verify_only=True, scenes=False, solutions=True)
+
+    def test_prepare_assets_rejects_corrupted_or_empty_files(self):
+        task = "003_lever_balance"
+        cases = [
+            ("invalid_json", "{bad", b"PXR-USDC\x00", True),
+            ("empty_json_dict", "{}", b"PXR-USDC\x00", True),
+            ("empty_usdc", json.dumps({"physics_hz": 240}), b"", True),
+            ("bad_usdc_header", json.dumps({"physics_hz": 240}), b"NOT-USDC", True),
+            ("empty_npz", json.dumps({"physics_hz": 240}), b"PXR-USDC\x00", False),
+            ("non_zip_npz", json.dumps({"physics_hz": 240}), b"PXR-USDC\x00", "corrupt"),
+        ]
+        for label, json_txt, usdc_bytes, npz_mode in cases:
+            with self.subTest(case=label), TemporaryDirectory() as tmp:
+                base = Path(tmp)
+                assets = base / "assets"
+                target = base / "code"
+                scene_src = assets / "scenes" / task
+                sol_src = assets / "solutions" / task
+                scene_src.mkdir(parents=True)
+                sol_src.mkdir(parents=True)
+                (scene_src / "initial_scene.json").write_text(json_txt, encoding="utf-8")
+                (scene_src / "initial_scene.usdc").write_bytes(usdc_bytes)
+                sol_file = sol_src / "actions.npz"
+                if npz_mode is True:
+                    with zipfile.ZipFile(sol_file, "w") as zf:
+                        zf.writestr("positions_rad.npy", b"\x93NUMPY\x01\x00")
+                elif npz_mode is False:
+                    sol_file.write_bytes(b"")
+                else:
+                    sol_file.write_bytes(b"NOT-A-ZIP")
+                with self.assertRaises(ValueError):
+                    restore(assets, target, [task], verify_only=True)

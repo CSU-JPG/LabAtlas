@@ -42,6 +42,8 @@ if [[ $mode == build ]]; then
     done
     video_wheel="$root/.tools/isaac-wheels/imageio_ffmpeg-0.6.0-py3-none-manylinux2014_x86_64.whl"
     [[ -f $video_wheel && ! -L $video_wheel ]] || fail "Missing pinned offline video fallback wheel."
+    threadpoolctl_wheel="$root/.tools/isaac-wheels/threadpoolctl-3.7.0-py3-none-any.whl"
+    [[ -f $threadpoolctl_wheel && ! -L $threadpoolctl_wheel ]] || fail "Missing pinned offline threadpoolctl wheel."
 else
     agent_image=labatlas-agent:codex-0.171.0
     image "$agent_image"
