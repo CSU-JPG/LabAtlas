@@ -237,7 +237,8 @@ class ProcessSession:
 
 def worker(task_dir, seed, reply_fd, cancel_fd):
     def send(message):
-        frame = json.dumps(message, allow_nan=False, separators=(",", ":")).encode()
+        frame = json.dumps(message, allow_nan=False, separators=(",", ":"),
+                           default=lambda value: value.item()).encode()  # NumPy scalars
         if len(frame) > MAX_FRAME:
             raise BackendError("Worker response exceeds limit")
         out.write(frame + b"\n")
