@@ -5,6 +5,7 @@ begin_adjustment, end_adjustment, begin_release(1), close_measurement(1), finish
 Every motion/contact/measurement criterion comes from physics readback. This
 module never sets poses, joint states, frames, offsets, drives, or applied forces.
 """
+from collections import deque
 import copy
 import math
 import numpy as np
@@ -198,8 +199,7 @@ class Validator:
                 raise ValueError("No actual hand/finger bounds: "+path)
             position, quaternion, _, _ = _state(self.views[path])
             self._hand_corners[path] = _rotation(quaternion).inv().apply(np.asarray([box.GetCorner(j) for j in range(8)], dtype=float)-position)
-        self.rows, self.contacts, self.failures = [], [], []
-        self.unexpected_contacts, self.contact_errors, self.events = [], [], []
+        self._init_history()
         self.trials = [self._empty_trial(i) for i in range(2)]
         self.adjustment = None; self.capture = None
         self.initial = None; self.mode = "short_preparation"
@@ -209,6 +209,33 @@ class Validator:
         self.tension_calibration = {"verified": False, "source": "Articulation.get_link_incoming_joint_force, Bob child-side incoming joint frame", "samples": []}
         self._subscription = omni.physx.get_physx_simulation_interface().subscribe_contact_report_events(self._on_contact)
         self._notice = Tf.Notice.Register(Usd.Notice.ObjectsChanged, self._on_usd_change, stage)
+
+    def _row_window_size(self):
+        return max(16, round(self.STABILITY_WINDOW_S / self.dt) + 8)
+
+    def _init_history(self):
+        self.rows = deque(maxlen=self._row_window_size())
+        self.contacts = deque(maxlen=64)
+        self._pending_contacts = []
+        self._contact_count = 0
+        self._max_velocity = {}
+        self._max_acceleration = {}
+        self.failures = []
+        self.unexpected_contacts, self.contact_errors, self.events = [], [], []
+
+    def _record_arm_extrema(self, row):
+        if self._robot_indices is None:
+            return
+        velocity = np.asarray(row["robot"]["velocity"])
+        acceleration = None if row["robot"]["acceleration"] is None else np.asarray(row["robot"]["acceleration"])
+        for side, indices in self._robot_indices.items():
+            v = np.abs(velocity[indices["arm"]])
+            prev_v = self._max_velocity.get(side)
+            self._max_velocity[side] = v if prev_v is None else np.maximum(prev_v, v)
+            if acceleration is not None:
+                a = np.abs(acceleration[indices["arm"]])
+                prev_a = self._max_acceleration.get(side)
+                self._max_acceleration[side] = a if prev_a is None else np.maximum(prev_a, a)
 
     @staticmethod
     def _gf_rotation(q):
@@ -279,17 +306,18 @@ class Validator:
                             value = getattr(item, source)
                             point[target] = float(value) if np.isscalar(value) else np.asarray(value, dtype=float).tolist()
                     points.append(point)
-                self.contacts.append({"step": step, "time_s": step*self.dt,
-                                      "phase": str(self._expert.phase) if self._expert is not None else "before_step0",
-                                      "validator_mode": self.mode, "actor0": a, "actor1": b,
-                                      "collider0": str(self._decode(header.collider0)), "collider1": str(self._decode(header.collider1)),
-                                      "type": str(header.type), "points": points,
-                                      "positive_impulse": bool(np.isfinite(magnitude) and magnitude > 0.),
-                                      "sum_point_impulse_magnitude_Ns": magnitude})
-                if not np.isfinite(magnitude):
+                self._pending_contacts.append({"step": step, "time_s": step*self.dt,
+                                               "phase": str(self._expert.phase) if self._expert is not None else "before_step0",
+                                               "validator_mode": self.mode, "actor0": a, "actor1": b,
+                                               "collider0": str(self._decode(header.collider0)), "collider1": str(self._decode(header.collider1)),
+                                               "type": str(header.type), "points": points,
+                                               "positive_impulse": bool(np.isfinite(magnitude) and magnitude > 0.),
+                                               "sum_point_impulse_magnitude_Ns": magnitude})
+                if not np.isfinite(magnitude) and len(self.contact_errors) < 64:
                     self.contact_errors.append("nonfinite_contact_impulse")
         except Exception as exc:
-            self.contact_errors.append(repr(exc))
+            if len(self.contact_errors) < 64:
+                self.contact_errors.append(repr(exc))
 
     def _allowed_pair(self, a, b, mode=None):
         mode = self.mode if mode is None else mode
@@ -314,8 +342,11 @@ class Validator:
         return False
 
     def _consume_contacts(self):
-        for index in range(self._cursor, len(self.contacts)):
-            report = self.contacts[index]
+        pending, self._pending_contacts = self._pending_contacts, []
+        for report in pending:
+            index = self._contact_count
+            self._contact_count += 1
+            self.contacts.append(report)
             if not report["positive_impulse"]:
                 continue
             a, b, t = report["actor0"], report["actor1"], report["time_s"]
@@ -330,12 +361,14 @@ class Validator:
                     if name == "bob":
                         for trial in self.trials:
                             if (trial["free_start"] is not None and t >= trial["free_start"]["time_s"]-1e-12
-                                    and (trial["closed_s"] is None or t <= trial["closed_s"]+1e-12)):
+                                    and (trial["closed_s"] is None or t <= trial["closed_s"]+1e-12)
+                                    and len(trial["free_contact_indices"]) < 256):
                                 trial["free_contact_indices"].append(index)
             if not self._allowed_pair(a, b, report.get("validator_mode", self.mode)):
-                self.unexpected_contacts.append(index)
+                if len(self.unexpected_contacts) < 256:
+                    self.unexpected_contacts.append(index)
                 self._fail("unexpected_robot_or_mechanism_contact")
-        self._cursor = len(self.contacts)
+        self._cursor = self._contact_count
 
     def _bilateral(self, body, side, t, *, recent=False):
         memory = self.CONTACT_MEMORY_S if recent else self.dt*.51
@@ -496,8 +529,9 @@ class Validator:
                 and row["time_s"]-self._touch.get(("bob", "any"), -math.inf) > self.CONTACT_MEMORY_S):
             expected = self.mass*state["effective_gravity_m_s2"]
             measured = state["line_tension_N"]
-            self.tension_calibration["samples"].append({"step": row["step"], "measured_N": measured,
-                                                        "expected_static_mg_N": expected, "error": state["incoming_force_error"]})
+            if len(self.tension_calibration["samples"]) < 64:
+                self.tension_calibration["samples"].append({"step": row["step"], "measured_N": measured,
+                                                            "expected_static_mg_N": expected, "error": state["incoming_force_error"]})
             if measured is not None and measured > 0 and abs(measured-expected) <= .10*expected:
                 self.tension_calibration.update(verified=True, sign="positive parent-to-child force toward pivot",
                                                 coordinate="child-side Length joint frame; transformed once to radial direction")
@@ -666,6 +700,7 @@ class Validator:
         for i in range(2):
             self._track_measurement(i, row)
         self._track_capture_and_adjustment(row)
+        self._record_arm_extrema(row)
         self.rows.append(row); self._last_step = step
         return row
 
@@ -891,11 +926,9 @@ class Validator:
         success = bool(all(checks.values()))
         maximum_velocity, maximum_acceleration = {}, {}
         if self._robot_indices is not None:
-            for side, indices in self._robot_indices.items():
-                velocities = [np.asarray(row["robot"]["velocity"])[indices["arm"]] for row in self.rows]
-                accelerations = [np.asarray(row["robot"]["acceleration"])[indices["arm"]] for row in self.rows if row["robot"]["acceleration"] is not None]
-                maximum_velocity[side] = np.max(np.abs(velocities), axis=0).tolist() if velocities else [0.]*7
-                maximum_acceleration[side] = np.max(np.abs(accelerations), axis=0).tolist() if accelerations else [0.]*7
+            for side in self._robot_indices:
+                maximum_velocity[side] = self._max_velocity[side].tolist() if side in self._max_velocity else [0.]*7
+                maximum_acceleration[side] = self._max_acceleration[side].tolist() if side in self._max_acceleration else [0.]*7
         return {"success": success, "pass": success, "completion_time_s": expert.steps*self.dt if success else None,
                 "physical_end_time_s": expert.steps*self.dt, "physics_dt_s": self.dt,
                 "bob_path": self.paths["bob"], "bob_actual_mass_kg": self.mass, "gravity_world_m_s2": self.gravity.tolist(),
@@ -905,7 +938,7 @@ class Validator:
                 "checks": checks,
                 "failed": list(dict.fromkeys(failed)), "trials": trials, "capture": self.capture,
                 "adjustment": None if self.adjustment is None else {k: copy.deepcopy(v) for k, v in self.adjustment.items() if not k.startswith("_")},
-                "events": self.events, "initial": self.initial, "samples": self.rows, "contacts": self.contacts,
+                "events": self.events, "initial": self.initial, "samples": list(self.rows), "contacts": list(self.contacts),
                 "unexpected_contact_indices": self.unexpected_contacts, "contact_callback_errors": self.contact_errors,
                 "tension_calibration": self.tension_calibration, "robot_dof_paths": getattr(self, "_robot_dof_paths", None),
                 "mechanism_dof_paths": getattr(self, "_mechanism_dof_paths", None),

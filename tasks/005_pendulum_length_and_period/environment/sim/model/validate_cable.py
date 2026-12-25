@@ -327,8 +327,7 @@ class Validator(legacy.Validator):
             box = bounds.ComputeWorldBound(stage.GetPrimAtPath(path)).ComputeAlignedBox()
             p, q = legacy._state(self.views[path])[:2]
             self._hand_corners[path] = rotation(q).inv().apply(np.array([box.GetCorner(i) for i in range(8)]) - p)
-        self.rows, self.contacts, self.failures = [], [], []
-        self.unexpected_contacts, self.contact_errors, self.events = [], [], []
+        self._init_history()
         self.trials = [self._empty_trial(i) for i in range(2)]
         self.adjustment = self.capture = self.initial = None; self.mode = "short_preparation"
         self._expert = None; self._last_step = -1; self._cursor = 0; self._touch = {}
@@ -689,6 +688,7 @@ class Validator(legacy.Validator):
                 and self.adjustment.get("reel_motion_started_s", 0) is not None):
             previous = self.adjustment["min_tension_N"]
             self.adjustment["min_tension_N"] = min(tensions if previous is None else [previous, *tensions])
+        self._record_arm_extrema(row)
         self.rows.append(row); self._last_step = step
         return row
 
