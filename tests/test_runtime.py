@@ -565,6 +565,22 @@ class RuntimeTests(unittest.TestCase):
             self.assertEqual(attempted, [1, 1, 2])
             self.assertEqual(list(work.glob(".video-*")), [])
 
+    def test_numpy_values_in_the_evaluation_reach_the_verdict(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            (work / "harbor_bridge.py").write_text(
+                "import numpy as np\n"
+                "from tests.test_runtime import FakeSession\n"
+                "class NumpyVerdict(FakeSession):\n"
+                "    def evaluate(self):\n"
+                "        return {'success': np.bool_(False), 'count': np.int64(3)}\n"
+                "def create_session(seed): return NumpyVerdict(seed)\n"
+            )
+            with closing(Trial(lambda seed: ProcessSession(work, seed, 5, 4), 12, Budget(30))) as trial:
+                verdict = trial.finalize()
+            self.assertEqual(verdict["evaluation"], {"success": False, "count": 3})
+            self.assertIs(verdict["evaluation"]["success"], False)
+
     def test_scoring_does_not_wait_for_a_reset_at_deadline(self):
         started, release, scored = threading.Event(), threading.Event(), threading.Event()
         reset_errors, verdicts = [], []
